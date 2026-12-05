@@ -121,8 +121,9 @@ html.js .rv.in{opacity:1;transform:none}
 <style>
 .state{text-align:center;max-width:980px;margin:0 auto}
 .state .serif{font-size:clamp(34px,4.6vw,60px);line-height:1.12}
-.roll{display:inline-grid;justify-items:start;height:1.12em;overflow:hidden;vertical-align:bottom;font-style:italic;color:var(--bronze)}
-.roll span{grid-area:1/1;transform:translateY(110%);transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.roll{display:inline-grid;justify-items:start;height:1.4em;margin-block:-.14em;padding-inline:.04em .1em;overflow:hidden;vertical-align:bottom;font-style:italic;color:var(--bronze);line-height:1.4;transition:width .9s cubic-bezier(.7,0,.2,1)}
+@media(max-width:600px){.roll{display:grid;margin:.1em auto 0}}
+.roll span{grid-area:1/1;white-space:nowrap;transform:translateY(110%);transition:transform .9s cubic-bezier(.7,0,.2,1)}
 .roll span.on{transform:none}.roll span.out{transform:translateY(-110%)}
 .state p.lede{max-width:44em;margin:34px auto 0;color:var(--soft);font-size:18px}
 .vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:clamp(64px,8vw,104px);border-top:1px solid var(--line);padding-top:40px}
@@ -582,9 +583,11 @@ if('IntersectionObserver' in window){
 }else rv.forEach(el=>el.classList.add('in'));
 setTimeout(()=>rv.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')}),1200);
 
-const words=[...document.querySelectorAll('.roll span')];let w=0;
+const roll=document.querySelector('.roll'),words=[...document.querySelectorAll('.roll span')];let w=0;
+const fit=()=>{if(!roll)return;const r=getComputedStyle(roll);roll.style.width=(words[w].offsetWidth+parseFloat(r.paddingLeft)+parseFloat(r.paddingRight))+'px'};
+fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
 if(words.length&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  setInterval(()=>{const a=words[w];w=(w+1)%words.length;const b=words[w];a.classList.remove('on');a.classList.add('out');b.classList.remove('out');b.classList.add('on');setTimeout(()=>a.classList.remove('out'),950)},2600);
+  setInterval(()=>{const a=words[w];w=(w+1)%words.length;const b=words[w];fit();a.classList.remove('on');a.classList.add('out');b.classList.remove('out');b.classList.add('on');setTimeout(()=>a.classList.remove('out'),950)},2600);
 }
 
 const openN=id=>{const d=document.getElementById(id);if(!d||!d.showModal)return false;document.querySelectorAll('dialog[open]').forEach(o=>o!==d&&o.close());if(!d.open)d.showModal();d.scrollTop=0;return true};

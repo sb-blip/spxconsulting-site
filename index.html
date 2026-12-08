@@ -269,17 +269,39 @@ html.js .rv.in{opacity:1;transform:none}
 .pl{border-top:1px solid var(--line)}
 .pl div{padding:28px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}
 .pl h3{font-size:28px}.pl p{color:var(--soft)}
+.pl .pc{grid-template-areas:"n n" "h p" ". l";row-gap:10px}
+.pn{grid-area:n;font-family:Cormorant,Georgia,serif;font-size:20px;color:var(--bronze);line-height:1}
+.pl h3{grid-area:h}.pl p{grid-area:p}
+.plk{grid-area:l;justify-self:start;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--bronze);padding-bottom:2px}
+.plk:hover{color:var(--bronze)}
+@media(min-width:901px) and (min-height:640px){
+ html.js.hpin .pains{padding-block:0}
+ html.js.hpin .pains-pin{height:340vh}
+ html.js.hpin .pains-stick{position:sticky;top:0;height:100vh;overflow:hidden;max-width:none;margin:0;padding:0 0 0 max(5vw,calc((100vw - 1240px)/2 + 5vw));display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+ html.js.hpin .pl-view{height:100%;display:flex;align-items:center;overflow:hidden}
+ html.js.hpin .pl{display:flex;flex:none;gap:28px;border:0;width:max-content;padding-right:max(5vw,16px);will-change:transform}
+ html.js.hpin .pl .pc{display:flex;flex:none;flex-direction:column;gap:14px;width:min(520px,40vw);min-height:min(460px,58vh);padding:clamp(28px,3vw,44px);background:var(--bg);border:0;border-top:1px solid var(--bronze);opacity:.42;transition:opacity .6s ease}
+ html.js.hpin .pl .pc.on{opacity:1}
+ html.js.hpin .pn{font-weight:300;font-size:clamp(90px,8.6vw,140px);line-height:.8;color:transparent;-webkit-text-stroke:1px var(--bronze);margin-bottom:auto;transition:color .7s}
+ html.js.hpin .pc.on .pn{color:var(--bronze)}
+ html.js.hpin .pl h3{font-size:clamp(30px,2.7vw,40px);line-height:1.1}
+ html.js.hpin .pl p{font-size:16.5px}
+ html.js.hpin .pains .eprog{left:auto;right:max(5vw,calc((100vw - 1240px)/2 + 5vw));transform:none}
+}
 @media(max-width:860px){.pg{grid-template-columns:1fr}}
-@media(max-width:560px){.pl div{grid-template-columns:1fr;gap:8px}}
+@media(max-width:560px){.pl div{grid-template-columns:1fr;gap:8px}.pl .pc{grid-template-areas:"n" "h" "p" "l"}}
 </style>
 <section class="band pains" id="challenges">
-<div class="wrap pg">
+<div class="pains-pin" data-hpin>
+<div class="wrap pg pains-stick">
 <div class="intro rv"><p class="lbl">The pressure points</p><h2>When compliance is under pressure, we help it perform.</h2><p>Financial institutions tend to meet the same pressure points, whatever their size or stage of growth.</p></div>
-<div class="pl">
-<div class="rv"><h3>An inspection is announced</h3><p>The regulator expects evidence, structure and quick answers, while the team is already at maximum capacity.</p></div>
-<div class="rv"><h3>Audit findings keep piling up</h3><p>Recommendations stay open, deadlines slip, and remediation competes with day-to-day work.</p></div>
-<div class="rv"><h3>Growth outpaces the framework</h3><p>New products, markets and volumes arrive before the controls, tooling and team are ready.</p></div>
-<div class="rv"><h3>Compliance is seen as a brake</h3><p>The business experiences compliance as a list of refusals instead of a partner in its decisions. Compliance teams struggle to adapt to their changing environment, or business teams struggle to understand the compliance risks.</p></div>
+<div class="pl-view"><div class="pl" data-htrack>
+<div class="pc"><span class="pn" aria-hidden="true">01</span><h3>An inspection is announced</h3><p>The regulator expects evidence, structure and quick answers, while the team is already at maximum capacity.</p><a class="plk" href="#services">How we help: Regulatory Inspections <span aria-hidden="true">→</span></a></div>
+<div class="pc"><span class="pn" aria-hidden="true">02</span><h3>Audit findings keep piling up</h3><p>Recommendations stay open, deadlines slip, and remediation competes with day-to-day work.</p><a class="plk" href="#services">How we help: Audit Management <span aria-hidden="true">→</span></a></div>
+<div class="pc"><span class="pn" aria-hidden="true">03</span><h3>Growth outpaces the framework</h3><p>New products, markets and volumes arrive before the controls, tooling and team are ready.</p><a class="plk" href="#services">How we help: Compliance Strategy <span aria-hidden="true">→</span></a></div>
+<div class="pc"><span class="pn" aria-hidden="true">04</span><h3>Compliance is seen as a brake</h3><p>The business experiences compliance as a list of refusals instead of a partner in its decisions. Compliance teams struggle to adapt to their changing environment, or business teams struggle to understand the compliance risks.</p><a class="plk" href="#services">How we help: Awareness Sessions <span aria-hidden="true">→</span></a></div>
+</div></div>
+<div class="eprog" aria-hidden="true"><span data-hcur>01</span><i><b data-hbar></b></i><span>04</span></div>
 </div>
 </div>
 </section>
@@ -320,9 +342,13 @@ html.js .rv.in{opacity:1;transform:none}
 .eng{background:var(--bg)}
 .engh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
 .engh h2{margin-top:14px}.engh p{color:var(--soft)}
+.eng-pin{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
 .ofrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);list-style:none;margin:0;padding:0}
-.ofr{display:flex;flex-direction:column;background:var(--bg2);border-top:1px solid var(--bronze);padding:clamp(24px,2.4vw,32px);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
-.ofr:hover{transform:translateY(-6px);box-shadow:0 24px 48px -28px rgba(42,37,32,.35)}
+.ofr{background:var(--bg2);border-top:1px solid var(--bronze);padding:clamp(24px,2.4vw,32px)}
+.ofig{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.onum{font-family:Cormorant,Georgia,serif;font-size:24px;color:var(--bronze);line-height:1}
+.ofig .ico{width:40px;height:40px;color:var(--bronze)}
+.otx{display:flex;flex-direction:column;height:calc(100% - 56px)}
 .ok{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--bronze)}
 .ofr h3{font-size:clamp(25px,2.1vw,30px);margin:14px 0 14px;line-height:1.1}
 .ofr p{font-size:15.5px;max-width:34em;color:var(--soft);margin:0 0 18px}
@@ -330,19 +356,49 @@ html.js .rv.in{opacity:1;transform:none}
 .ofr .ow span{display:block;font-size:12.5px;color:var(--bronze);margin-bottom:4px;letter-spacing:.04em}
 .olink{margin-top:auto;padding-top:8px;text-decoration:none;color:var(--ink);font-size:15px;border-bottom:1px solid var(--bronze);align-self:start;padding-bottom:3px}
 .olink:hover{color:var(--bronze)}
+.eprog{display:none}
+html.js .ofr .ico path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s cubic-bezier(.6,0,.2,1)}
+html.js .ofr.on .ico path{stroke-dashoffset:0}
+html.js .ofr.on .ico path:nth-child(2){transition-delay:.15s}html.js .ofr.on .ico path:nth-child(3){transition-delay:.3s}html.js .ofr.on .ico path:nth-child(4){transition-delay:.45s}
 @media(max-width:820px){.engh{grid-template-columns:1fr}}
 @media(max-width:600px){.ofrs{grid-template-columns:1fr}}
+@media(min-width:901px) and (min-height:640px){
+ html.js.hpin .eng{padding-bottom:0}
+ html.js.hpin .eng-pin{max-width:none;padding:0;height:400vh}
+ html.js.hpin .eng-stick{position:sticky;top:0;height:100vh;overflow:hidden}
+ html.js.hpin .ofrs{display:flex;gap:0;width:max-content;height:100%;will-change:transform}
+ html.js.hpin .ofr{width:100vw;height:100vh;border:0;padding:0;display:grid;place-items:center}
+ html.js.hpin .ofr:nth-child(even){background:#2A2520;color:#F3EFE9}
+ html.js.hpin .ofr:nth-child(even) p{color:rgba(243,239,233,.72)}
+ html.js.hpin .ofr:nth-child(even) .ow{color:#F3EFE9;border-color:rgba(243,239,233,.18)}
+ html.js.hpin .ofr:nth-child(even) .olink{color:#F3EFE9}
+ html.js.hpin .ofr-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(48px,8vw,140px);align-items:center;width:100%;max-width:1160px;padding-inline:max(5vw,16px)}
+ html.js.hpin .ofig{position:relative;display:grid;place-items:center;justify-self:center;width:clamp(240px,25vw,360px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(160,126,88,.55);margin:0}
+ html.js.hpin .ofig .ico{width:36%;height:36%;stroke-width:.9}
+ html.js.hpin .onum{position:absolute;left:-6%;top:-8%;font-size:clamp(72px,7.6vw,120px);font-weight:300;color:transparent;-webkit-text-stroke:1px var(--bronze)}
+ html.js.hpin .otx{height:auto;max-width:520px}
+ html.js.hpin .ofr h3{font-size:clamp(40px,4.4vw,66px);margin:18px 0 22px;line-height:1.02}
+ html.js.hpin .ofr p{font-size:18px}
+ html.js.hpin .ofr .ow{font-size:15.5px;margin-bottom:26px}
+ html.js.hpin .olink{margin-top:0;font-size:16px}
+ html.js.hpin .eprog{display:flex;position:absolute;left:50%;bottom:34px;transform:translateX(-50%);align-items:center;gap:16px;font-size:13px;letter-spacing:.06em;color:var(--bronze)}
+ html.js.hpin .eprog i{display:block;width:180px;height:1px;background:rgba(160,126,88,.35)}
+ html.js.hpin .eprog b{display:block;height:100%;background:var(--bronze);transform-origin:0 50%;transform:scaleX(.25)}
+}
 </style>
 <section class="band eng" id="engage">
 <div class="wrap">
 <div class="engh rv"><div><p class="lbl">Work with us</p><h2>Four ways to <em>work together.</em></h2></div><p>Every engagement is senior-led and shaped around your situation. Start small with a diagnostic, or bring in support for the long run.</p></div>
-<ul class="ofrs">
-<li class="ofr rv"><span class="ok">Fixed scope</span><h3>Compliance Diagnostic</h3><p>A focused review of your compliance set-up against supervisory expectations, delivered in a few weeks as a clear, prioritised action plan.</p><p class="ow"><span>Ideal when</span>Before an inspection, after fast growth, or when a new Head of Compliance takes over.</p><a class="olink" href="mailto:sb@spxconsulting.com?subject=SPX%20Consulting%20%E2%80%93%20Compliance%20Diagnostic">Discuss this <span aria-hidden="true">→</span></a></li>
-<li class="ofr rv"><span class="ok">Regulatory change</span><h3>Readiness Programmes</h3><p>Structured programmes to get ahead of new rules: gap analysis, roadmap and hands-on implementation. Currently: the new EU AML package (AMLR, applicable from July 2027) and the AI Act.</p><p class="ow"><span>Ideal when</span>When a new regulation changes how you must operate.</p><a class="olink" href="mailto:sb@spxconsulting.com?subject=SPX%20Consulting%20%E2%80%93%20Readiness%20Programme">Discuss this <span aria-hidden="true">→</span></a></li>
-<li class="ofr rv"><span class="ok">Defined missions</span><h3>Projects</h3><p>Missions with clear deliverables and milestones: licence applications, inspection preparation, remediation plans, audit closure, tooling and process digitisation.</p><p class="ow"><span>Ideal when</span>When you know the outcome you need and want senior delivery.</p><a class="olink" href="mailto:sb@spxconsulting.com?subject=SPX%20Consulting%20%E2%80%93%20Project">Discuss this <span aria-hidden="true">→</span></a></li>
-<li class="ofr rv"><span class="ok">Ongoing</span><h3>Interim &amp; Fractional</h3><p>A senior compliance officer on a monthly retainer: a few days a month alongside your team, or full-time ad interim during a transition.</p><p class="ow"><span>Ideal when</span>When you need a senior function holder now, without a full-time hire.</p><a class="olink" href="mailto:sb@spxconsulting.com?subject=SPX%20Consulting%20%E2%80%93%20Interim%20/%20Fractional%20Compliance%20Officer">Discuss this <span aria-hidden="true">→</span></a></li>
-</ul>
 </div>
+<div class="eng-pin" id="engpin" data-hpin><div class="eng-stick">
+<ul class="ofrs" id="ofrs" data-htrack>
+<li class="ofr"><div class="ofr-in"><div class="ofig"><span class="onum" aria-hidden="true">01</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M21 8a13 13 0 1 0 0 26 13 13 0 1 0 0-26z"/><path pathLength="1" d="M31 31l10 10"/><path pathLength="1" d="M15 21l4 4 8-8"/></svg></div><div class="otx"><span class="ok">Fixed scope</span><h3>Compliance Diagnostic</h3><p>A focused review of your compliance set-up against supervisory expectations, delivered in a few weeks as a clear, prioritised action plan.</p><p class="ow"><span>Ideal when</span>Before an inspection, after fast growth, or when a new Head of Compliance takes over.</p><a class="olink" href="mailto:sb@spxconsulting.com?subject=SPX%20Consulting%20%E2%80%93%20Compliance%20Diagnostic">Discuss this <span aria-hidden="true">→</span></a></div></div></li>
+<li class="ofr"><div class="ofr-in"><div class="ofig"><span class="onum" aria-hidden="true">02</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M8 11h32v29H8z"/><path pathLength="1" d="M8 19h32"/><path pathLength="1" d="M16 6v9M32 6v9"/><path pathLength="1" d="M17 30l5 5 9-9"/></svg></div><div class="otx"><span class="ok">Regulatory change</span><h3>Readiness Programmes</h3><p>Structured programmes to get ahead of new rules: gap analysis, roadmap and hands-on implementation. Currently: the new EU AML package (AMLR, applicable from July 2027) and the AI Act.</p><p class="ow"><span>Ideal when</span>When a new regulation changes how you must operate.</p><a class="olink" href="mailto:sb@spxconsulting.com?subject=SPX%20Consulting%20%E2%80%93%20Readiness%20Programme">Discuss this <span aria-hidden="true">→</span></a></div></div></li>
+<li class="ofr"><div class="ofr-in"><div class="ofig"><span class="onum" aria-hidden="true">03</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M11 42V6"/><path pathLength="1" d="M11 8h25l-6 7.5 6 7.5H11"/><path pathLength="1" d="M5 42h14"/></svg></div><div class="otx"><span class="ok">Defined missions</span><h3>Projects</h3><p>Missions with clear deliverables and milestones: licence applications, inspection preparation, remediation plans, audit closure, tooling and process digitisation.</p><p class="ow"><span>Ideal when</span>When you know the outcome you need and want senior delivery.</p><a class="olink" href="mailto:sb@spxconsulting.com?subject=SPX%20Consulting%20%E2%80%93%20Project">Discuss this <span aria-hidden="true">→</span></a></div></div></li>
+<li class="ofr"><div class="ofr-in"><div class="ofig"><span class="onum" aria-hidden="true">04</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M24 7a7 7 0 1 0 0 14 7 7 0 1 0 0-14z"/><path pathLength="1" d="M9 42c0-9 7-15 15-15s15 6 15 15"/><path pathLength="1" d="M36 9a6 6 0 1 1 0 12"/><path pathLength="1" d="M39 14v3h2"/></svg></div><div class="otx"><span class="ok">Ongoing</span><h3>Interim &amp; Fractional</h3><p>A senior compliance officer on a monthly retainer: a few days a month alongside your team, or full-time ad interim during a transition.</p><p class="ow"><span>Ideal when</span>When you need a senior function holder now, without a full-time hire.</p><a class="olink" href="mailto:sb@spxconsulting.com?subject=SPX%20Consulting%20%E2%80%93%20Interim%20/%20Fractional%20Compliance%20Officer">Discuss this <span aria-hidden="true">→</span></a></div></div></li>
+</ul>
+<div class="eprog" aria-hidden="true"><span data-hcur>01</span><i><b data-hbar></b></i><span>04</span></div>
+</div></div>
 </section>
 
 <style>
@@ -598,8 +654,25 @@ const hero=document.querySelector('.hero');
 const steps=[...document.querySelectorAll('#steps>li')],fill=document.getElementById('fill'),grid=document.getElementById('lcgrid');
 const motionOK=!matchMedia('(prefers-reduced-motion:reduce)').matches;
 let lcCur=0;
+const pins=[...document.querySelectorAll('[data-hpin]')].map(el=>({el,tr:el.querySelector('[data-htrack]'),cur:el.querySelector('[data-hcur]'),bar:el.querySelector('[data-hbar]'),v:0}));pins.forEach(p=>p.items=[...p.tr.children]);
+const pinOK=()=>innerWidth>900&&innerHeight>=640&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const setPin=()=>document.documentElement.classList.toggle('hpin',pinOK());setPin();addEventListener('resize',setPin);
 const tick=()=>{
   const y=scrollY,vh=innerHeight;
+  const pinned=document.documentElement.classList.contains('hpin');
+  pins.forEach(P=>{
+    if(pinned){
+      const n=P.items.length,r=P.el.getBoundingClientRect();
+      const t=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-vh)));
+      P.v+=(t-P.v)*0.12;
+      const shift=Math.max(0,P.tr.scrollWidth-P.tr.parentElement.clientWidth);
+      P.tr.style.transform=`translate3d(${(-P.v*shift).toFixed(1)}px,0,0)`;
+      const k=Math.round(P.v*(n-1));
+      P.items.forEach((it,i)=>it.classList.toggle('on',i===k&&r.top<vh*0.5));
+      if(P.cur)P.cur.textContent='0'+(k+1);
+      if(P.bar)P.bar.style.transform=`scaleX(${((P.v*(n-1)+1)/n).toFixed(4)})`;
+    }else{P.tr.style.transform='';P.items.forEach(it=>it.classList.add('on'))}
+  });
   if(hero)hero.classList.toggle('alt',y>40);
   hd.classList.toggle('solid',y>vh*0.7);
   hd.classList.toggle('hide',y>last&&y>vh*0.9);

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the reporting format starts shaping what we see as suspicious · SPX Consulting</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%231C1C1B%22/%3E%3Cg%20transform%3D%22translate%2816.95%2014.08%29%20scale%280.35%29%22%3E%3Cpath%20fill%3D%22%23EDEAE4%22%20d%3D%22M81.60%200.00H84.00L2.40%20100.00H0.00Z%22/%3E%3Cpath%20fill%3D%22%23C29A6B%22%20d%3D%22M0.00%200.00H15.50L84.00%20100.00H68.50Z%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="description" content="AMLA’s harmonised STR templates may have consequences well beyond the format of a report.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SPX Consulting">
+<meta property="og:title" content="When the reporting format starts shaping what we see as suspicious · SPX Consulting">
+<meta property="og:description" content="AMLA’s harmonised STR templates may have consequences well beyond the format of a report.">
+<meta property="og:url" content="https://spxconsulting.be/insight-amla-str.html">
+<meta property="og:image" content="https://spxconsulting.be/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://spxconsulting.be/insight-amla-str.html">
+<meta name="theme-color" content="#E7E2DA">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* VOICE  hushed, editorial, high-end advisory: air, large images, few words per screen
+   IDEA   an architecture monograph (Squarespace "Selene" spirit): full-bleed plates, captions, wide margins
+   PICTURE the photographs themselves, large, alternating sides, a filling progress line for the lifecycle
+   COLOUR warm stone ground, espresso ink, taupe support, SPX bronze for actions; espresso footer
+   TYPE   Cormorant light for display, Jost for text and labels
+   LAYOUT full-bleed hero plate; then alternating image/text spreads; phone stacks image above text */
+:root{color-scheme:light;--bg:light-dark(#E7E2DA,#1E1B18);--bg2:light-dark(#DCD5CB,#26221E);--ink:light-dark(#2A2520,#ECE6DD);--soft:light-dark(#5E554C,#BDB3A7);--line:light-dark(rgba(42,37,32,.16),rgba(236,230,221,.16));--bronze:light-dark(#8E6A3F,#CBA374);--btn:light-dark(#2A2520,#CBA374);--btnInk:light-dark(#F3EFE9,#1E1B18);--foot:#1E1B18;--footInk:#E7E2DA}
+:root,:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:Cormorant,"Cormorant Garamond",Georgia,serif;font-weight:300;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(72px,10vw,148px)}
+.lbl{font-size:13px;font-weight:400;letter-spacing:.02em;color:var(--soft)}
+h2{font-size:clamp(38px,5vw,64px)}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:50px;padding:0 26px;border-radius:999px;background:var(--btn);color:var(--btnInk);text-decoration:none;font:400 15px/1 Jost,sans-serif;border:1px solid var(--btn);transition:background .3s,color .3s,gap .3s}
+.btn:hover{gap:20px;background:transparent;color:var(--ink)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+.plate{position:relative;overflow:hidden;background:var(--bg2)}
+.plate img{width:100%;height:100%;object-fit:cover}
+.plate.px img{transform:translate3d(0,var(--py,0px),0) scale(var(--sc,1.18));will-change:transform}
+html.js .plate.mask{clip-path:inset(14% 10% 14% 10%);transition:clip-path 1.6s cubic-bezier(.7,0,.2,1)}
+html.js .plate.mask.in{clip-path:inset(0 0 0 0)}
+html.js .plate.mask img{--sc:1.32;transition:--sc 1.8s}
+html.js .plate.mask.in img{--sc:1.16}
+@property --sc{syntax:'<number>';inherits:true;initial-value:1.16}
+html.js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+.hd{--logoAcc:#CBA374;position:fixed;inset:0 0 auto;z-index:20;transition:transform .5s ease,background .4s,color .4s;color:#F3EFE9}
+.hd.solid{--logoAcc:var(--bronze);background:color-mix(in srgb,var(--bg) 94%,transparent);color:var(--ink);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hd.hide{transform:translateY(-100%)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.logo{display:flex;color:inherit;text-decoration:none}
+.logo svg{height:24px;width:auto}
+.nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px);font-size:15px}
+.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1}
+.nav .btn{min-height:42px;padding:0 20px;background:transparent;color:inherit;border-color:currentColor}
+.nav .btn:hover{background:var(--bronze);border-color:var(--bronze);color:#fff}
+@media(max-width:760px){.nav a:not(.btn){display:none}.logo svg{height:19px}}
+</style>
+<header class="hd" id="hd">
+<div class="wrap">
+<a class="logo" href="index.html" aria-label="SPX Consulting, back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 545.29 79" aria-hidden="true"><path fill="currentColor" d="M31.0 76.45Q24.55 76.45 19.85 74.45Q15.15 72.45 12.0 68.95L7.35 76.0H5.65V55.45H7.60Q8.4 59.55 10.15 63.0Q11.9 66.45 14.67 69.0Q17.45 71.55 21.27 72.97Q25.1 74.4 30.1 74.4Q35.4 74.4 39.27 72.6Q43.15 70.8 45.25 67.37Q47.35 63.95 47.35 59.0Q47.35 54.59 45.2 51.57Q43.05 48.55 39.47 46.32Q35.9 44.09 31.65 42.22Q27.40 40.35 23.15 38.3Q18.90 36.25 15.32 33.52Q11.75 30.79 9.6 26.92Q7.45 23.04 7.45 17.5Q7.45 11.94 10.25 7.79Q13.05 3.64 17.77 1.32Q22.5 -1.0 28.20 -1.0Q33.15 -1.0 37.3 0.57Q41.45 2.14 44.5 5.34L49.15 -1.0H50.80V19.54H48.90Q47.90 13.29 45.15 9.22Q42.40 5.14 38.30 3.17Q34.2 1.20 29.15 1.20Q22.0 1.20 18.32 4.57Q14.65 7.95 14.65 13.5Q14.65 17.44 16.77 20.19Q18.90 22.94 22.40 25.02Q25.90 27.09 30.1 28.94Q34.30 30.79 38.5 32.92Q42.7 35.05 46.2 37.95Q49.7 40.85 51.82 44.97Q53.95 49.09 53.95 55.0Q53.95 61.5 51.15 66.32Q48.35 71.15 43.2 73.80Q38.05 76.45 31.0 76.45ZM110.19 0.0Q119.25 0.0 124.97 2.67Q130.7 5.34 133.45 10.19Q136.2 15.04 136.2 21.54Q136.2 28.04 133.45 32.77Q130.7 37.5 124.97 40.05Q119.25 42.6 110.19 42.6H99.25V73.05H108.19V75.0H80.69V73.05H89.69V1.95H80.69V0.0ZM99.25 40.65H110.19Q113.8 40.65 116.57 38.95Q119.35 37.25 121.27 34.45Q123.19 31.65 124.19 28.27Q125.19 24.9 125.19 21.54Q125.19 18.19 124.19 14.74Q123.19 11.29 121.27 8.39Q119.35 5.5 116.57 3.72Q113.8 1.95 110.19 1.95H99.25Z"/><path fill="currentColor" d="M221.07 0.00H224.45L164.82 75.00H161.45Z"/><path fill="var(--logoAcc)" d="M161.45 0.00H173.07L224.45 75.00H212.82Z"/><rect fill="var(--logoAcc)" x="258.45" y="4" width="2.2" height="67"/><path fill="currentColor" fill-opacity=".75" d="M303.01 47.31Q300.52 47.31 298.62 46.15Q296.72 45.00 295.65 42.84Q294.59 40.68 294.59 37.69Q294.59 34.73 295.64 32.56Q296.7 30.39 298.59 29.20Q300.49 28.02 303.04 28.02Q306.47 28.02 308.37 29.74Q310.27 31.45 310.84 34.49L307.90 34.65Q307.54 32.75 306.34 31.67Q305.15 30.59 303.04 30.59Q301.35 30.59 300.11 31.45Q298.88 32.31 298.19 33.9Q297.50 35.48 297.50 37.69Q297.50 39.90 298.19 41.49Q298.88 43.07 300.13 43.91Q301.38 44.74 303.01 44.74Q305.25 44.74 306.48 43.55Q307.72 42.37 308.03 40.29L310.97 40.45Q310.63 42.55 309.62 44.09Q308.60 45.62 306.94 46.47Q305.28 47.31 303.01 47.31ZM331.09 47.31Q328.42 47.31 326.49 46.15Q324.57 45.00 323.53 42.84Q322.49 40.68 322.49 37.69Q322.49 34.70 323.53 32.53Q324.57 30.36 326.49 29.19Q328.42 28.02 331.09 28.02Q333.80 28.02 335.73 29.19Q337.67 30.36 338.70 32.53Q339.73 34.70 339.73 37.69Q339.73 40.68 338.70 42.84Q337.67 45.00 335.73 46.15Q333.80 47.31 331.09 47.31ZM331.09 44.74Q332.89 44.74 334.17 43.91Q335.46 43.07 336.14 41.50Q336.81 39.93 336.81 37.69Q336.81 35.46 336.14 33.87Q335.46 32.28 334.17 31.44Q332.89 30.59 331.09 30.59Q329.33 30.59 328.05 31.44Q326.78 32.28 326.09 33.87Q325.40 35.46 325.40 37.69Q325.40 39.93 326.09 41.50Q326.78 43.07 328.05 43.91Q329.33 44.74 331.09 44.74ZM352.47 46.9V28.43H356.03L364.56 43.49V28.43H367.36V46.9H363.67L355.27 32.18V46.9ZM387.85 47.31Q385.64 47.31 384.02 46.51Q382.39 45.70 381.46 44.27Q380.52 42.84 380.36 40.94L383.25 40.76Q383.43 42.06 384.00 42.96Q384.58 43.85 385.55 44.31Q386.53 44.76 387.90 44.76Q389.10 44.76 389.94 44.46Q390.79 44.17 391.23 43.57Q391.67 42.97 391.67 42.11Q391.67 41.33 391.30 40.72Q390.92 40.11 389.87 39.60Q388.81 39.1 386.79 38.60Q384.58 38.06 383.25 37.41Q381.92 36.76 381.34 35.78Q380.75 34.81 380.75 33.37Q380.75 31.79 381.52 30.58Q382.29 29.37 383.72 28.7Q385.15 28.02 387.15 28.02Q389.26 28.02 390.75 28.80Q392.25 29.58 393.12 30.93Q393.99 32.28 394.20 34.03L391.31 34.18Q391.18 33.12 390.66 32.30Q390.14 31.48 389.26 31.02Q388.37 30.57 387.10 30.57Q385.49 30.57 384.56 31.31Q383.64 32.05 383.64 33.27Q383.64 34.05 384.02 34.58Q384.39 35.12 385.37 35.51Q386.34 35.90 388.14 36.34Q390.53 36.89 391.95 37.68Q393.36 38.47 393.96 39.54Q394.56 40.60 394.56 41.96Q394.56 43.59 393.71 44.80Q392.87 46.01 391.36 46.66Q389.85 47.31 387.85 47.31ZM414.35 47.31Q412.16 47.31 410.54 46.47Q408.91 45.62 408.04 44.06Q407.17 42.50 407.17 40.37V28.43H409.98V40.37Q409.98 42.48 411.12 43.61Q412.27 44.74 414.35 44.74Q416.43 44.74 417.57 43.61Q418.71 42.48 418.71 40.37V28.43H421.52V40.37Q421.52 42.50 420.65 44.06Q419.78 45.62 418.17 46.47Q416.56 47.31 414.35 47.31ZM434.96 46.9V28.43H437.77V45.86L436.29 44.32H446.77V46.9ZM463.23 46.9V31.01H457.56V28.43H471.70V31.01H466.03V46.9ZM483.61 46.9V28.43H486.42V46.9ZM500.25 46.9V28.43H503.81L512.34 43.49V28.43H515.15V46.9H511.46L503.06 32.18V46.9ZM536.23 47.31Q533.61 47.31 531.74 46.08Q529.86 44.84 528.87 42.67Q527.89 40.50 527.89 37.69Q527.89 34.91 528.89 32.73Q529.89 30.54 531.79 29.28Q533.68 28.02 536.34 28.02Q538.60 28.02 540.17 28.83Q541.74 29.63 542.67 31.04Q543.59 32.44 543.95 34.23L541.02 34.39Q540.70 32.70 539.61 31.65Q538.52 30.59 536.34 30.59Q534.41 30.59 533.19 31.56Q531.97 32.52 531.38 34.13Q530.80 35.74 530.80 37.69Q530.80 39.72 531.38 41.31Q531.97 42.89 533.20 43.81Q534.44 44.74 536.36 44.74Q537.87 44.74 538.96 44.09Q540.06 43.44 540.67 42.32Q541.28 41.20 541.33 39.85H536.39V37.48H544.01V46.9H542.08L541.90 42.73L542.27 43.05Q541.98 44.3 541.09 45.26Q540.21 46.22 538.95 46.76Q537.69 47.31 536.23 47.31Z"/></svg></a>
+<nav class="nav" aria-label="Main">
+<a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="index.html#engage">Work with us</a><a href="insights.html">Insights</a><a href="index.html#expertise">Expertise</a>
+<a class="btn" href="https://calendar.app.google/V6gue8fXtF6oMu2LA" target="_blank" rel="noopener">Book a meeting</a>
+</nav>
+</div>
+</header>
+<style>
+.ph{position:relative;background:#2A2520;color:#F3EFE9;overflow:hidden}
+.ph::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;border-radius:50%;background:radial-gradient(circle,rgba(203,163,116,.2),rgba(203,163,116,0) 65%);pointer-events:none}
+.ph .wrap{position:relative;padding-block:170px clamp(56px,7vw,88px)}
+.ph .lbl{color:rgba(243,239,233,.75);margin:18px 0 20px}
+.ph h1{font-size:clamp(40px,5.4vw,80px);line-height:1.02;max-width:16em}
+.ph h1 em{font-style:italic;font-weight:300;color:#CBA374}
+.ph .lede{max-width:40em;margin-top:24px;color:rgba(243,239,233,.85);font-size:18px}
+.crumb{font-size:14px;color:rgba(243,239,233,.6);text-decoration:none}.crumb:hover{color:#CBA374}
+.ph .meta{margin-top:26px;font-size:14px;color:rgba(243,239,233,.65)}
+.ph .meta span{color:#CBA374}
+</style>
+<style>
+.art{max-width:720px;margin:0 auto;font-size:18px;line-height:1.75}
+.art p{margin:0 0 22px;color:var(--ink)}
+.art h2{font-size:clamp(28px,2.8vw,38px);margin:48px 0 18px;line-height:1.15}
+.art ul,.art ol{margin:0 0 24px;padding-left:22px}
+.art li{margin:0 0 10px}
+.art blockquote{margin:36px 0;padding:6px 0 6px 28px;border-left:2px solid var(--bronze);font-family:Cormorant,Georgia,serif;font-size:clamp(26px,2.6vw,34px);line-height:1.25;font-style:italic;color:var(--ink)}
+.art a{color:var(--ink)}
+.note-box{background:var(--bg2);padding:16px 20px;font-size:15.5px;border-left:2px solid var(--bronze)}
+.src{max-width:720px;margin:40px auto 0;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.src a{color:var(--ink)}
+.rel{max-width:720px;margin:56px auto 0;background:var(--bg2);border-top:1px solid var(--bronze);padding:clamp(24px,3vw,36px);display:grid;gap:10px}
+.rel .ok{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--bronze)}
+.rel h3{font-size:clamp(26px,2.4vw,32px);line-height:1.15}
+.rel p{color:var(--soft);margin:0}
+.rel .row{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:10px;align-items:center}
+.rel .row a.lk{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--bronze);padding-bottom:3px}
+.more{max-width:1100px;margin:0 auto}
+</style>
+<style>
+.icards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);list-style:none;margin:0;padding:0}
+.icard a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;border-top:1px solid var(--line);padding:24px 0 8px;transition:border-color .4s}
+.icard a:hover{border-color:var(--bronze)}
+.itag{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--bronze)}
+.icard h3{font-size:clamp(23px,2vw,28px);line-height:1.15;margin:12px 0 12px}
+.icard p{color:var(--soft);font-size:15px;margin:0 0 18px}
+.imeta{font-size:13px;color:var(--soft);margin-top:auto}
+.ilink{margin-top:12px;font-size:15px;color:var(--ink);align-self:start;border-bottom:1px solid var(--bronze);padding-bottom:3px}
+.icard a:hover .ilink{color:var(--bronze)}
+.inh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end;margin-bottom:clamp(36px,4vw,56px)}
+.inh h2{margin-top:14px}
+.inh a{justify-self:start;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--bronze);padding-bottom:3px;white-space:nowrap}
+@media(max-width:900px){.icards{grid-template-columns:1fr}.inh{grid-template-columns:1fr}}
+</style>
+<main>
+<section class="ph" id="top"><div class="wrap rv">
+<a class="crumb" href="insights.html">← Insights</a><p class="lbl">AML/CFT · AMLA</p>
+<h1>When the reporting format starts shaping what we see as suspicious</h1>
+<p class="lede">AMLA’s harmonised STR templates may have consequences well beyond the format of a report.</p>
+<p class="meta">Sophyan Belataris · <span>Oct 2026</span> · 2 min read</p>
+</div></section>
+<section class="band"><div class="wrap">
+<article class="art rv">
+<p>AMLA’s work on harmonising suspicious transaction reporting may have consequences well beyond the format of an STR. The Authority is developing common templates for suspicious transaction and activity reports to FIUs across the EU, together with a standardised format for transaction records.</p>
+<p>At first sight, this is a reporting exercise. But the more interesting question is what happens upstream.</p>
+<h2>Upstream effects</h2>
+<p>If suspicion must ultimately be expressed through a common regulatory data structure, firms will naturally start aligning their internal investigation processes with that structure. Case-management fields may become more standardised. Typologies may be mapped to reporting categories. Investigators may be required to capture facts in a form that can be transferred more efficiently into the final STR.</p>
+<p>That can improve completeness, comparability and automation. But it also creates a less obvious risk:</p>
+<blockquote>The format used to report suspicion may gradually influence how suspicion is investigated.</blockquote>
+<p>Suspicion is not simply a dataset. Some of the most important financial-crime cases arise because an investigator identifies behaviour that does not fit clearly within an established typology or predefined category. If the same taxonomy begins to influence detection, investigation and reporting, firms may become increasingly effective at identifying the forms of suspicious activity their systems already know how to classify. The unfamiliar may become harder to express, and easier to miss.</p>
+<h2>What it means for MLROs</h2>
+<p>The implementation question around AMLA’s future STR framework should therefore extend beyond the reporting team. It should also cover investigation methodology, case-management design, data models and quality assurance.</p>
+<p>The objective is not to resist standardisation. Harmonised STR reporting could materially improve the European financial-intelligence framework. The challenge is to ensure that standardising how suspicion is communicated does not end up standardising what firms are capable of seeing as suspicious in the first place. Keeping an open mind around anomaly detection and unusual behaviour is core to what we do, and should remain.</p>
+</article>
+<p class="src">Originally published on <a href="https://www.linkedin.com/in/sophyan-belataris-164927ba/recent-activity/all/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+<aside class="rel rv"><span class="ok">How SPX can help</span><h3>Readiness Programmes</h3><p>Get ready for the new EU AML package: gap analysis, roadmap and hands-on implementation, from reporting to investigation methodology.</p>
+<div class="row"><a class="btn" href="https://calendar.app.google/V6gue8fXtF6oMu2LA" target="_blank" rel="noopener">Book a meeting <span aria-hidden="true">→</span></a><a class="lk" href="index.html#engage">See all ways to work together</a></div></aside>
+</div></section>
+<section class="band" style="background:var(--bg2)"><div class="wrap more">
+<div class="inh rv"><div><p class="lbl">Keep reading</p><h2>More <em>insights.</em></h2></div><a href="insights.html">All insights <span aria-hidden="true">→</span></a></div>
+<ul class="icards"><li class="icard rv"><a href="insight-inspection-remediation.html"><span class="itag">Supervision · Remediation</span><h3>Inspections and remediation: turning findings into lasting maturity</h3><p>An inspection is not an exam to survive. Handled well, it is the most direct conversation you will have with your supervisor, and the fastest route to a stronger framework.</p><span class="imeta">Dec 2026 · 3 min read</span><span class="ilink">Read <span aria-hidden="true">→</span></span></a></li><li class="icard rv"><a href="insight-monaco-delisting.html"><span class="itag">AML/CFT · Country risk</span><h3>Monaco is off the FATF grey list. Why EU firms cannot switch back to “normal” yet</h3><p>FATF delisting and EU delisting are not the same event. A useful test of country-risk governance maturity.</p><span class="imeta">Nov 2026 · 2 min read</span><span class="ilink">Read <span aria-hidden="true">→</span></span></a></li><li class="icard rv"><a href="insight-jautiva-transparency.html"><span class="itag">AML/CFT · Data protection</span><h3>AML transparency and data protection: the CJEU draws another boundary</h3><p>In Jautiva (C-798/24), the question is no longer secrecy versus openness, but who can access which ownership data, and why.</p><span class="imeta">Sep 2026 · 2 min read</span><span class="ilink">Read <span aria-hidden="true">→</span></span></a></li></ul>
+</div></section>
+<style>
+.ct{position:relative;color:var(--ink);background:var(--bg2)}
+.ct .wrap{position:relative;text-align:center;padding-block:clamp(64px,7.5vw,112px)}
+.ct h2{font-size:clamp(36px,4.4vw,64px);max-width:14em;margin:14px auto 30px}
+.ct h2 em{font-style:italic}
+.ct .lbl{color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 18px}
+.ct .mail{margin-top:22px;color:var(--soft);font-size:15px}
+</style>
+<section class="ct" id="contact">
+<div class="wrap rv">
+<p class="lbl">Contact</p>
+<h2>Let’s discuss your <em>compliance agenda.</em></h2>
+<div class="acts"><a class="btn" href="https://calendar.app.google/V6gue8fXtF6oMu2LA" target="_blank" rel="noopener">Book a meeting <span aria-hidden="true">→</span></a><a class="btn ghost" href="mailto:sb@spxconsulting.com?subject=SPX%20Consulting%20%E2%80%93%20insight-amla-str">Consult now by email</a></div>
+<p class="mail">sb@spxconsulting.com</p>
+</div>
+</section>
+</main>
+<style>
+.ft{background:var(--foot);color:var(--footInk);padding-block:72px 40px}
+.ft .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(231,226,218,.16)}
+.ft .logo svg{height:72px}
+.ft .top p{color:#BDB3A7;margin-top:18px;max-width:22em}
+.ft nav{display:grid;grid-template-columns:repeat(2,max-content);gap:12px 56px;align-content:start}
+.ft nav a,.ft nav span{text-decoration:none;color:#E7E2DA;font-size:15px}
+.ft nav a:hover{color:#CBA374}
+.ft .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding-top:24px;font-size:14px;color:#BDB3A7}
+.ft .legal a{text-decoration:none;margin-left:24px}.ft .legal a:first-child{margin-left:0}
+.ft .legal a:hover{color:#CBA374}
+@media(max-width:560px){.ft .logo svg{height:56px}.ft nav{grid-template-columns:1fr}}
+</style>
+<footer class="ft">
+<div class="wrap">
+<div class="top">
+<div><a class="logo" href="index.html" aria-label="SPX Consulting, home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 224.45 137" aria-hidden="true"><path fill="#E7E2DA" d="M31.0 76.45Q24.55 76.45 19.85 74.45Q15.15 72.45 12.0 68.95L7.35 76.0H5.65V55.45H7.60Q8.4 59.55 10.15 63.0Q11.9 66.45 14.67 69.0Q17.45 71.55 21.27 72.97Q25.1 74.4 30.1 74.4Q35.4 74.4 39.27 72.6Q43.15 70.8 45.25 67.37Q47.35 63.95 47.35 59.0Q47.35 54.59 45.2 51.57Q43.05 48.55 39.47 46.32Q35.9 44.09 31.65 42.22Q27.40 40.35 23.15 38.3Q18.90 36.25 15.32 33.52Q11.75 30.79 9.6 26.92Q7.45 23.04 7.45 17.5Q7.45 11.94 10.25 7.79Q13.05 3.64 17.77 1.32Q22.5 -1.0 28.20 -1.0Q33.15 -1.0 37.3 0.57Q41.45 2.14 44.5 5.34L49.15 -1.0H50.80V19.54H48.90Q47.90 13.29 45.15 9.22Q42.40 5.14 38.30 3.17Q34.2 1.20 29.15 1.20Q22.0 1.20 18.32 4.57Q14.65 7.95 14.65 13.5Q14.65 17.44 16.77 20.19Q18.90 22.94 22.40 25.02Q25.90 27.09 30.1 28.94Q34.30 30.79 38.5 32.92Q42.7 35.05 46.2 37.95Q49.7 40.85 51.82 44.97Q53.95 49.09 53.95 55.0Q53.95 61.5 51.15 66.32Q48.35 71.15 43.2 73.80Q38.05 76.45 31.0 76.45ZM110.19 0.0Q119.25 0.0 124.97 2.67Q130.7 5.34 133.45 10.19Q136.2 15.04 136.2 21.54Q136.2 28.04 133.45 32.77Q130.7 37.5 124.97 40.05Q119.25 42.6 110.19 42.6H99.25V73.05H108.19V75.0H80.69V73.05H89.69V1.95H80.69V0.0ZM99.25 40.65H110.19Q113.8 40.65 116.57 38.95Q119.35 37.25 121.27 34.45Q123.19 31.65 124.19 28.27Q125.19 24.9 125.19 21.54Q125.19 18.19 124.19 14.74Q123.19 11.29 121.27 8.39Q119.35 5.5 116.57 3.72Q113.8 1.95 110.19 1.95H99.25Z"/><path fill="#E7E2DA" d="M221.07 0.00H224.45L164.82 75.00H161.45Z"/><path fill="#CBA374" d="M161.45 0.00H173.07L224.45 75.00H212.82Z"/><rect fill="#CBA374" x="96.22" y="99" width="32" height="1.8"/><path fill="#BDB3A7" d="M15.23 131.30Q13.40 131.30 12.01 130.45Q10.63 129.61 9.85 128.03Q9.07 126.45 9.07 124.27Q9.07 122.10 9.84 120.52Q10.61 118.93 12.0 118.07Q13.38 117.20 15.24 117.20Q17.75 117.20 19.14 118.46Q20.53 119.71 20.94 121.93L18.80 122.05Q18.53 120.66 17.66 119.87Q16.78 119.08 15.24 119.08Q14.01 119.08 13.11 119.71Q12.20 120.34 11.70 121.5Q11.20 122.65 11.20 124.27Q11.20 125.88 11.70 127.04Q12.20 128.20 13.12 128.81Q14.03 129.42 15.23 129.42Q16.86 129.42 17.76 128.55Q18.66 127.69 18.89 126.17L21.04 126.28Q20.79 127.82 20.05 128.94Q19.31 130.06 18.09 130.68Q16.88 131.30 15.23 131.30ZM38.41 131.30Q36.45 131.30 35.04 130.45Q33.64 129.61 32.88 128.03Q32.12 126.45 32.12 124.27Q32.12 122.08 32.88 120.50Q33.64 118.91 35.04 118.06Q36.45 117.20 38.41 117.20Q40.38 117.20 41.80 118.06Q43.21 118.91 43.96 120.50Q44.71 122.08 44.71 124.27Q44.71 126.45 43.96 128.03Q43.21 129.61 41.80 130.45Q40.38 131.30 38.41 131.30ZM38.41 129.42Q39.72 129.42 40.66 128.81Q41.60 128.20 42.09 127.05Q42.58 125.90 42.58 124.27Q42.58 122.64 42.09 121.48Q41.60 120.32 40.66 119.70Q39.72 119.08 38.41 119.08Q37.11 119.08 36.18 119.70Q35.25 120.32 34.75 121.48Q34.24 122.64 34.24 124.27Q34.24 125.90 34.75 127.05Q35.25 128.20 36.18 128.81Q37.11 129.42 38.41 129.42ZM56.68 131.0V117.51H59.29L65.52 128.51V117.51H67.57V131.0H64.87L58.73 120.24V131.0ZM85.20 131.30Q83.59 131.30 82.40 130.71Q81.21 130.12 80.53 129.08Q79.84 128.03 79.73 126.64L81.84 126.51Q81.97 127.46 82.39 128.12Q82.81 128.77 83.52 129.10Q84.23 129.44 85.24 129.44Q86.11 129.44 86.73 129.22Q87.35 129.00 87.67 128.56Q88.0 128.13 88.0 127.50Q88.0 126.93 87.72 126.48Q87.44 126.04 86.67 125.67Q85.91 125.3 84.42 124.93Q82.81 124.54 81.84 124.06Q80.87 123.59 80.44 122.87Q80.02 122.16 80.02 121.12Q80.02 119.96 80.58 119.07Q81.14 118.19 82.18 117.7Q83.23 117.20 84.69 117.20Q86.23 117.20 87.32 117.77Q88.41 118.34 89.05 119.33Q89.69 120.32 89.84 121.59L87.73 121.70Q87.63 120.93 87.25 120.33Q86.87 119.73 86.23 119.40Q85.58 119.06 84.65 119.06Q83.47 119.06 82.80 119.60Q82.12 120.15 82.12 121.04Q82.12 121.61 82.40 122.00Q82.68 122.39 83.39 122.67Q84.10 122.96 85.41 123.28Q87.16 123.68 88.19 124.26Q89.23 124.84 89.67 125.62Q90.10 126.40 90.10 127.39Q90.10 128.58 89.49 129.47Q88.87 130.35 87.77 130.82Q86.67 131.30 85.20 131.30ZM107.22 131.30Q105.63 131.30 104.44 130.68Q103.25 130.06 102.62 128.92Q101.98 127.78 101.98 126.23V117.51H104.03V126.23Q104.03 127.77 104.87 128.59Q105.70 129.42 107.22 129.42Q108.74 129.42 109.58 128.59Q110.42 127.77 110.42 126.23V117.51H112.47V126.23Q112.47 127.78 111.83 128.92Q111.19 130.06 110.02 130.68Q108.84 131.30 107.22 131.30ZM124.95 131.0V117.51H127.00V130.24L125.92 129.11H133.58V131.0ZM148.26 131.0V119.39H144.12V117.51H154.46V119.39H150.32V131.0ZM165.82 131.0V117.51H167.87V131.0ZM180.64 131.0V117.51H183.24L189.47 128.51V117.51H191.53V131.0H188.83L182.69 120.24V131.0ZM209.6 131.30Q207.68 131.30 206.31 130.40Q204.94 129.49 204.22 127.91Q203.50 126.32 203.50 124.27Q203.50 122.24 204.23 120.64Q204.96 119.04 206.35 118.12Q207.73 117.20 209.67 117.20Q211.32 117.20 212.47 117.79Q213.62 118.38 214.30 119.41Q214.97 120.43 215.24 121.74L213.09 121.86Q212.86 120.62 212.07 119.85Q211.27 119.08 209.67 119.08Q208.26 119.08 207.37 119.78Q206.48 120.49 206.05 121.67Q205.62 122.84 205.62 124.27Q205.62 125.75 206.05 126.91Q206.48 128.07 207.38 128.74Q208.28 129.42 209.69 129.42Q210.79 129.42 211.59 128.94Q212.39 128.47 212.83 127.65Q213.28 126.83 213.32 125.85H209.71V124.12H215.28V131.0H213.87L213.74 127.96L214.00 128.18Q213.79 129.1 213.15 129.80Q212.50 130.50 211.58 130.90Q210.66 131.30 209.6 131.30Z"/></svg></a><p>Strategic compliance expertise for financial institutions.</p></div>
+<nav aria-label="Footer"><a href="index.html#services">Services</a><a href="index.html#engage">Work with us</a><a href="index.html#industries">Industries</a><a href="operating-in-belgium.html">Operating in Belgium</a><a href="insights.html">Insights</a><a href="index.html#about">About</a><a href="https://www.linkedin.com/in/sophyan-belataris-164927ba/" target="_blank" rel="noopener">LinkedIn</a><a href="index.html#expertise">Expertise</a><span>sb@spxconsulting.com</span></nav>
+</div>
+<div class="legal"><span>© 2026 SPX Consulting · VAT BE1012171244</span><span><a href="#privacy" data-notice="privacy">Privacy notice</a><a href="#cookies" data-notice="cookies">Cookie notice</a></span></div>
+</div>
+</footer>
+
+<style>
+.notice{width:min(760px,calc(100% - 32px));max-height:86vh;margin:auto;padding:0;border:0;background:#F3EFE9;color:#2A2520;box-shadow:0 40px 120px -20px rgba(0,0,0,.5)}
+.notice::backdrop{background:rgba(20,17,14,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.notice-in{padding:clamp(24px,5vw,52px);font-size:15.5px;line-height:1.75}
+.notice-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid rgba(42,37,32,.14)}
+.notice-kicker{font-size:13px;color:#5E554C}
+.notice-close{min-height:44px;padding:0 18px;border:1px solid #2A2520;border-radius:999px;background:none;color:#2A2520;font:400 14px Jost,sans-serif;cursor:pointer}
+.notice h2{font-size:clamp(36px,5vw,52px);margin:30px 0 16px}
+.notice-lead{font-size:17px}
+.notice h3{font-family:Jost,sans-serif;font-weight:500;font-size:17px;letter-spacing:0;margin:30px 0 8px}
+.notice p,.notice li,.notice dd{color:#4A423A}.notice p+p{margin-top:10px}
+.notice ul{padding-left:20px}.notice a{color:#8E6A3F}
+.notice-table>div{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid rgba(42,37,32,.12)}
+.notice-table dt{font-weight:500}.notice-table dd{margin:0}.notice-table i{display:block;font-style:normal;font-size:14px;color:#6E655C;margin-top:4px}
+@media(max-width:600px){.notice-table>div{grid-template-columns:1fr}}
+.ico{display:block;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;color:var(--bronze)}
+.icw .ico{color:inherit}
+html.js .rv .ico path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.6,0,.2,1)}
+html.js .rv.in .ico path{stroke-dashoffset:0}
+html.js .rv.in .ico path:nth-child(2){transition-delay:.15s}html.js .rv.in .ico path:nth-child(3){transition-delay:.3s}html.js .rv.in .ico path:nth-child(4){transition-delay:.45s}html.js .rv.in .ico path:nth-child(5){transition-delay:.6s}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<dialog id="privacy" class="notice" aria-labelledby="privacy-title">
+<div class="notice-in">
+<div class="notice-head">
+<p class="notice-kicker">Legal · Last updated 13 October 2026</p>
+<button type="button" class="notice-close" data-close aria-label="Close">Close</button>
+</div>
+<h2 id="privacy-title">Privacy notice</h2>
+<p class="notice-lead">SPX Consulting takes the protection of your personal data seriously. This notice explains which personal data we process when you visit this website or contact us, why we do so, and what rights you have under the General Data Protection Regulation (GDPR) and Belgian data protection law.</p>
+
+<h3>1. Who is responsible for your data</h3>
+<p>The controller is SPX Consulting (VAT BE1012171244), represented by its Managing Director, Sophyan Belataris. For any question about this notice or your personal data, write to <a href="mailto:sb@spxconsulting.com">sb@spxconsulting.com</a>. Given the size and activities of SPX Consulting, no Data Protection Officer has been appointed; the Managing Director handles all privacy requests personally.</p>
+
+<h3>2. Which data we process, why, and on what basis</h3>
+<dl class="notice-table">
+<div><dt>When you contact us by email</dt><dd>Your name, email address, organisation, role and the content of your message. We use them to answer your request and, where relevant, to prepare a proposal. <i>Legal basis: steps taken at your request before entering into a contract (Art. 6(1)(b) GDPR), or our legitimate interest in answering professional enquiries (Art. 6(1)(f) GDPR).</i></dd></div>
+<div><dt>When you book a meeting</dt><dd>Meetings are booked through Google Calendar appointment scheduling. Google collects your name, email address and chosen time slot on our behalf, and we receive them to hold the meeting. <i>Legal basis: steps taken at your request before entering into a contract (Art. 6(1)(b) GDPR).</i></dd></div>
+<div><dt>When we work together</dt><dd>Contact details of your representatives, engagement documents, invoices and correspondence. <i>Legal basis: performance of our contract (Art. 6(1)(b) GDPR) and compliance with our accounting and tax obligations (Art. 6(1)(c) GDPR).</i></dd></div>
+<div><dt>When you visit the website</dt><dd>Technical data generated by your browser, such as IP address, date and time of the request, pages requested and browser type, recorded in our host's server logs to deliver the site and keep it secure. <i>Legal basis: our legitimate interest in operating a secure website (Art. 6(1)(f) GDPR).</i></dd></div>
+</dl>
+<p>We do not use your data for profiling or automated decision-making, we do not sell it, and we do not send unsolicited marketing messages.</p>
+
+<h3>3. Who receives your data</h3>
+<p>Your data is only shared with service providers that help us run our activity, acting on our instructions or under their own terms where they act as independent controllers:</p>
+<ul>
+<li>our website host (OVHcloud, servers located in the European Union);</li>
+<li>Google, for email, calendar and appointment booking;</li>
+<li>our accountant and, where required by law, public authorities.</li>
+</ul>
+<p>Links to LinkedIn and Le Figaro take you to third-party websites that apply their own privacy policies.</p>
+
+<h3>4. Transfers outside the European Economic Area</h3>
+<p>Some Google services may involve the transfer of data to the United States. These transfers rely on the EU–U.S. Data Privacy Framework, under which Google LLC is certified, and on the European Commission's Standard Contractual Clauses.</p>
+
+<h3>5. How long we keep your data</h3>
+<ul>
+<li>Enquiries that do not lead to an engagement: up to 3 years after our last exchange.</li>
+<li>Client and engagement records: for the duration of the engagement, then for the period required by Belgian accounting and tax law (currently up to 10 years for accounting records).</li>
+<li>Server logs: for a short period set by our host, no longer than 12 months.</li>
+</ul>
+
+<h3>6. Your rights</h3>
+<p>You may at any time ask to access your personal data, have it corrected or erased, restrict or object to its processing, and receive it in a portable format. Where processing relies on your consent, you may withdraw it at any time. Send your request to <a href="mailto:sb@spxconsulting.com">sb@spxconsulting.com</a>; we will answer within one month and may ask you to confirm your identity.</p>
+<p>If you believe your rights have not been respected, you may lodge a complaint with the Belgian Data Protection Authority (Autorité de protection des données / Gegevensbeschermingsautoriteit), Rue de la Presse 35, 1000 Brussels, <a href="https://www.dataprotectionauthority.be" target="_blank" rel="noopener">www.dataprotectionauthority.be</a>.</p>
+
+<h3>7. Security</h3>
+<p>We apply technical and organisational measures appropriate to the nature of the data, including encrypted connections (HTTPS), access restricted to the Managing Director, and reputable service providers.</p>
+
+<h3>8. Changes to this notice</h3>
+<p>We may update this notice to reflect changes in our activities or in the law. The date at the top shows the latest version.</p>
+</div>
+</dialog>
+
+<dialog id="cookies" class="notice" aria-labelledby="cookies-title">
+<div class="notice-in">
+<div class="notice-head">
+<p class="notice-kicker">Legal · Last updated 13 October 2026</p>
+<button type="button" class="notice-close" data-close aria-label="Close">Close</button>
+</div>
+<h2 id="cookies-title">Cookie notice</h2>
+<p class="notice-lead">This website is designed to respect your privacy: it does not use analytics, advertising or social media tracking cookies, and it does not follow you across other websites. That is why no cookie banner asks for your consent.</p>
+
+<h3>1. What cookies are</h3>
+<p>Cookies are small text files that a website stores on your device. Similar technologies, such as your browser's local storage, work in a comparable way. Under the ePrivacy rules applicable in Belgium, only those that are strictly necessary may be used without your consent.</p>
+
+<h3>2. What this website uses</h3>
+<dl class="notice-table">
+<div><dt>Cookies</dt><dd>None. SPX Consulting does not place any cookie on your device.</dd></div>
+<div><dt>Local storage and tracking</dt><dd>None. The website stores nothing on your device, uses no analytics or advertising tools, and loads its typefaces from our own server, so no third party is contacted when you browse it.</dd></div>
+</dl>
+
+<h3>3. Third-party services you may choose to use</h3>
+<p>When you click to book a meeting, to visit our LinkedIn profile or to read the Le Figaro article, you leave this website. Google, LinkedIn and Le Figaro may then place their own cookies, under their own cookie policies, which we do not control.</p>
+
+<h3>4. Managing cookies</h3>
+<p>You can block or delete cookies and local storage at any time from your browser settings. Doing so will not prevent you from using this website.</p>
+
+<h3>5. Changes and contact</h3>
+<p>If we ever introduce cookies that require your consent, for instance to measure audience, we will ask for it beforehand and update this notice. For any question, write to <a href="mailto:sb@spxconsulting.com">sb@spxconsulting.com</a>. More information on how we handle personal data is available in our <a href="#privacy" data-notice="privacy">privacy notice</a>.</p>
+</div>
+</dialog>
+
+<script>
+{
+const hd=document.getElementById('hd');let last=scrollY;
+const hero=document.querySelector('.hero');
+const steps=[...document.querySelectorAll('#steps>li')],fill=document.getElementById('fill'),grid=document.getElementById('lcgrid');
+const motionOK=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+let lcCur=0;
+const tick=()=>{
+  const y=scrollY,vh=innerHeight;
+  if(hero)hero.classList.toggle('alt',y>40);
+  hd.classList.toggle('solid',y>vh*0.7);
+  hd.classList.toggle('hide',y>last&&y>vh*0.9);
+  last=y;
+  if(grid&&motionOK){
+    const r=grid.getBoundingClientRect(),wide=innerWidth>900;
+    const t=wide?(vh*0.92-r.top)/(vh*0.55):(vh*0.62-r.top)/r.height;
+    const tc=Math.min(1,Math.max(0,t));
+    lcCur+=(tc-lcCur)*0.08;
+    grid.style.setProperty('--p',lcCur.toFixed(4));
+    grid.style.setProperty('--sp',(lcCur>0.01&&lcCur<0.995)?1:0);
+    steps.forEach((s,i)=>{const at=wide?i/4:s.offsetTop/r.height;s.classList.toggle('on',lcCur>=at+0.012)});
+  }else if(grid){grid.style.setProperty('--p',1);steps.forEach(s=>s.classList.add('on'))}
+  requestAnimationFrame(tick);
+};
+requestAnimationFrame(tick);
+if(hero)requestAnimationFrame(()=>hero.classList.add('on'));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pxs=[...document.querySelectorAll('.plate.px')];
+const gal=[...document.querySelectorAll('.gal li')];
+const areas=[...document.querySelectorAll('.areas li')];let rowOf=[];
+const rows=()=>{const tops=[];rowOf=areas.map(li=>{const t=li.offsetTop;let k=tops.findIndex(v=>Math.abs(v-t)<8);if(k<0){tops.push(t);k=tops.length-1}return k})};
+rows();addEventListener('resize',rows);document.fonts&&document.fonts.ready.then(rows);
+const hPlate=hero&&hero.querySelector('.plate'),hWrap=hero&&hero.querySelector('.wrap');
+const par=()=>{
+  if(!still){
+    const vh=innerHeight,y=scrollY;
+    if(hero&&y<vh*1.2){hPlate.style.transform=`translate3d(0,${(y*0.35).toFixed(1)}px,0)`;hWrap.style.transform=`translate3d(0,${(-y*0.15).toFixed(1)}px,0)`;hWrap.style.opacity=Math.max(0,1-Math.max(0,y-vh*0.22)/(vh*0.55)).toFixed(3)}
+    pxs.forEach(p=>{const r=p.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;
+      const t=((r.top+r.height/2)-vh/2)/(vh/2+r.height/2);const amp=r.height*(p.classList.contains('ctp')?0.12:0.08);
+      p.style.setProperty('--py',(-t*amp).toFixed(1)+'px')});
+    if(gal.length&&innerWidth>900){const r=gal[0].parentNode.getBoundingClientRect();const t=((r.top+r.height/2)-vh/2)/vh;
+      gal.forEach((li,i)=>li.style.translate=`0 ${(t*[0,60,20,80][i]).toFixed(1)}px`)}
+    else gal.forEach(li=>li.style.translate='');
+  }
+    if(!still&&areas.length){
+    const vh=innerHeight;
+    areas.forEach((li,i)=>{const r=li.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)return;
+      const d=Math.max(-1,Math.min(1,((r.top+r.height/2)-vh*0.5)/(vh*0.5)));
+      const dir=(rowOf[i]%2?1:-1);
+      li.style.setProperty('--x',(dir*d*Math.min(90,innerWidth*0.06)).toFixed(1)+'px');
+      li.style.setProperty('--o',(1-Math.min(1,Math.abs(d))*0.7).toFixed(3));
+      li.classList.toggle('hot',Math.abs(d)<0.08);
+    });
+  }
+  requestAnimationFrame(par);
+};
+requestAnimationFrame(par);
+
+const rv=[...document.querySelectorAll('.rv,.plate.mask')];
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  rv.forEach(el=>io.observe(el));
+}else rv.forEach(el=>el.classList.add('in'));
+setTimeout(()=>rv.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')}),1200);
+
+const roll=document.querySelector('.roll'),words=[...document.querySelectorAll('.roll span')];let w=0;
+const fit=()=>{if(!roll)return;const r=getComputedStyle(roll);roll.style.width=(words[w].offsetWidth+parseFloat(r.paddingLeft)+parseFloat(r.paddingRight))+'px'};
+fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+if(words.length&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  setInterval(()=>{const a=words[w];w=(w+1)%words.length;const b=words[w];fit();a.classList.remove('on');a.classList.add('out');b.classList.remove('out');b.classList.add('on');setTimeout(()=>{a.style.transition='none';a.classList.remove('out');void a.offsetWidth;a.style.transition=''},950)},2600);
+}
+
+const openN=id=>{const d=document.getElementById(id);if(!d||!d.showModal)return false;document.querySelectorAll('dialog[open]').forEach(o=>o!==d&&o.close());if(!d.open)d.showModal();d.scrollTop=0;return true};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-notice],[data-close]');if(!t)return;if(t.hasAttribute('data-close')){t.closest('dialog')?.close();return}if(openN(t.dataset.notice))e.preventDefault()});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+}
+</script>
+</body>
+</html>

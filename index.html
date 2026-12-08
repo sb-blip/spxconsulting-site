@@ -335,7 +335,7 @@ html.js .rv.in{opacity:1;transform:none}
 <article class="sv rv"><span class="n">vi.</span><span class="icw"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z"/><path pathLength="1" d="M14 25h5l3-6 4 11 3-5h5"/></svg></span><h3>Regulatory Incident Response</h3><p>Rapid, intelligent incident management that turns a potential crisis into a controlled recovery and structural lessons.</p></article>
 <article class="sv rv"><span class="n">vii.</span><span class="icw"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M6 9h24a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H16l-7 6v-6H6a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z"/><path pathLength="1" d="M10 16h16M10 21h10"/><path pathLength="1" d="M36 18h6a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-2v5l-6-5h-8a3 3 0 0 1-3-3v-2"/></svg></span><h3>Awareness Sessions</h3><p>Design, execution and follow-up of awareness sessions that leave a mark: built on a methodology developed in-house, they engage your teams through real cases and active participation, and are followed up to anchor lasting behaviours. Far more than a tick-the-box exercise.</p></article>
 </div>
-<div class="svcta rv"><a class="btn" href="mailto:sb@spxconsulting.com">Get started <span aria-hidden="true">→</span></a><span>sb@spxconsulting.com</span></div>
+<div class="svcta rv"><a class="btn" href="mailto:sb@spxconsulting.com?subject=SPX%20Consulting%20%E2%80%93%20Services">Get started <span aria-hidden="true">→</span></a><span>sb@spxconsulting.com</span></div>
 </div>
 </section>
 <style>
@@ -474,6 +474,7 @@ html:not(.js) .stg .big{color:var(--lc)}
 </div>
 </div>
 </section>
+
 
 
 
@@ -740,6 +741,39 @@ const openN=id=>{const d=document.getElementById(id);if(!d||!d.showModal)return 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-notice],[data-close]');if(!t)return;if(t.hasAttribute('data-close')){t.closest('dialog')?.close();return}if(openN(t.dataset.notice))e.preventDefault()});
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 }
+</script>
+<style id="mp-css">
+.mp{width:min(460px,calc(100% - 32px));margin:auto;padding:0;border:0;background:#F3EFE9;color:#2A2520;box-shadow:0 40px 120px -20px rgba(0,0,0,.5)}
+.mp::backdrop{background:rgba(20,17,14,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mp-in{padding:clamp(28px,4vw,40px);position:relative}
+.mp-k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#A07E58;margin:0 0 10px}
+.mp h2{font-family:Cormorant,Georgia,serif;font-weight:400;font-size:clamp(28px,3vw,34px);line-height:1.1;margin:0 0 8px;color:#2A2520}
+.mp-s{font-size:15px;color:rgba(42,37,32,.7);margin:0 0 22px;line-height:1.5}
+.mp-s b{font-weight:500;color:#2A2520}
+.mp-l{display:grid;gap:10px}
+.mp-l a,.mp-l button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:15px 18px;border:1px solid rgba(160,126,88,.45);background:transparent;color:#2A2520;font:inherit;font-size:15.5px;text-align:left;text-decoration:none;cursor:pointer;transition:background .25s,border-color .25s}
+.mp-l a:hover,.mp-l button:hover,.mp-l a:focus-visible,.mp-l button:focus-visible{background:#E7E2DA;border-color:#A07E58;outline:none}
+.mp-l .mp-p{background:#2A2520;color:#F3EFE9;border-color:#2A2520}
+.mp-l .mp-p:hover,.mp-l .mp-p:focus-visible{background:#A07E58;border-color:#A07E58}
+.mp-l span{color:#A07E58}.mp-l .mp-p span{color:inherit}
+.mp-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border:0;background:transparent;color:#2A2520;font-size:22px;line-height:1;cursor:pointer}
+.mp-n{font-size:13px;color:rgba(42,37,32,.6);margin:16px 0 0}
+</style>
+<script id="mp-js">
+(()=>{const S='SPX Consulting – Enquiry';let d,cur={};
+const enc=encodeURIComponent;
+const parse=h=>{const u=h.slice(7),i=u.indexOf('?'),to=decodeURIComponent(i<0?u:u.slice(0,i));const q=new URLSearchParams(i<0?'':u.slice(i+1));return{to,su:q.get('subject')||S}};
+const build=()=>{d=document.createElement('dialog');d.className='mp';d.setAttribute('aria-labelledby','mp-t');d.innerHTML='<div class="mp-in"><button type="button" class="mp-x" aria-label="Close">×</button><p class="mp-k">Contact</p><h2 id="mp-t">Write to SPX Consulting</h2><p class="mp-s">Choose how you would like to send your email to <b class="mp-to"></b>.</p><div class="mp-l"><a class="mp-p mp-app" href="#">Open my email app <span aria-hidden="true">→</span></a><a class="mp-gm" href="#" target="_blank" rel="noopener">Gmail <span aria-hidden="true">↗</span></a><a class="mp-ol" href="#" target="_blank" rel="noopener">Outlook <span aria-hidden="true">↗</span></a><button type="button" class="mp-cp">Copy email address <span aria-hidden="true">⧉</span></button></div><p class="mp-n">Subject: <span class="mp-su"></span></p></div>';document.body.appendChild(d);
+d.querySelector('.mp-x').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()});
+d.querySelectorAll('.mp-gm,.mp-ol,.mp-app').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>d.close(),300)));
+d.querySelector('.mp-cp').onclick=async e=>{const b=e.currentTarget;let ok=false;try{await navigator.clipboard.writeText(cur.to);ok=true}catch(_){const t=document.createElement('textarea');t.value=cur.to;t.style.cssText='position:fixed;opacity:0';d.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(_){}t.remove()}b.firstChild.nodeValue=ok?'Copied: '+cur.to+' ':cur.to+' ';setTimeout(()=>b.firstChild.nodeValue='Copy email address ',2600)}};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="mailto:"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||(a.closest('.mp')))return;if(!window.HTMLDialogElement){return}e.preventDefault();if(!d)build();cur=parse(a.getAttribute('href'));
+d.querySelector('.mp-to').textContent=cur.to;d.querySelector('.mp-su').textContent=cur.su;
+d.querySelector('.mp-app').href='mailto:'+cur.to+'?subject='+enc(cur.su);
+d.querySelector('.mp-gm').href='https://mail.google.com/mail/?view=cm&fs=1&to='+enc(cur.to)+'&su='+enc(cur.su);
+d.querySelector('.mp-ol').href='https://outlook.office.com/mail/deeplink/compose?to='+enc(cur.to)+'&subject='+enc(cur.su);
+document.querySelectorAll('dialog[open]').forEach(o=>o!==d&&o.close());if(!d.open)d.showModal();d.querySelector('.mp-app').focus()});
+})();
 </script>
 </body>
 </html>

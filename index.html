@@ -389,7 +389,7 @@ html.cine.gl-on{background:var(--bg)}
 .plk:hover{color:var(--bronze)}
 @media(min-width:901px) and (min-height:640px){
  html.js.hpin .pains{padding-block:0}
- html.js.hpin .pains-pin{height:460vh}
+ html.js.hpin .pains-pin{height:300vh}
  html.js.hpin .pains-stick{position:sticky;top:0;height:100vh;overflow:hidden;max-width:none;margin:0;padding:0 0 0 max(5vw,calc((100vw - 1240px)/2 + 5vw));display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
  html.js.hpin .pl-view{height:100%;display:flex;align-items:center;overflow:hidden}
  html.js.hpin .pl{display:flex;flex:none;gap:28px;border:0;width:max-content;padding-right:max(5vw,16px);will-change:transform}
@@ -479,7 +479,7 @@ html.js .ofr.on .ico path:nth-child(2){transition-delay:.15s}html.js .ofr.on .ic
 @media(max-width:600px){.ofrs{grid-template-columns:1fr}}
 @media(min-width:901px) and (min-height:640px){
  html.js.hpin .eng{padding-bottom:0}
- html.js.hpin .eng-pin{max-width:none;padding:0;height:540vh}
+ html.js.hpin .eng-pin{max-width:none;padding:0;height:350vh}
  html.js.hpin .eng-stick{position:sticky;top:0;height:100vh;overflow:hidden}
  html.js.hpin .ofrs{display:flex;gap:0;width:max-content;height:100%;will-change:transform}
  html.js.hpin .ofr{width:100vw;height:100vh;border:0;padding:0;display:grid;place-items:center}
@@ -790,7 +790,7 @@ const tick=()=>{
     if(pinned){
       const n=P.items.length,r=P.el.getBoundingClientRect();
       const t=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-vh)));
-      P.v+=(t-P.v)*0.075;
+      P.v+=(t-P.v)*0.11;
       const shift=Math.max(0,P.tr.scrollWidth-P.tr.parentElement.clientWidth);
       P.tr.style.transform=`translate3d(${(-P.v*shift).toFixed(1)}px,0,0)`;
       const k=Math.round(P.v*(n-1));

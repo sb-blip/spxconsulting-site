@@ -140,10 +140,6 @@ html.cine.gl-on{background:var(--bg)}
 .cine.gl-on .vstick .state p.lede{color:rgba(243,239,233,.78)}
 .cine.gl-on .vstick .roll{color:#CBA374}
 .cine.gl-on .vstick .state{opacity:calc(1 - var(--fade,0))}
-/* Lifecycle on the scene: the camera walks the table, stage by stage */
-.cine.gl-on .lc{position:relative}
-.cine.gl-on .lc::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(42,37,32,.94) 0%,rgba(42,37,32,.7) 45%,rgba(42,37,32,.86) 100%)}
-.cine.gl-on .lc .wrap{position:relative;z-index:1}
 /* About: the pen from the desk underlines the name */
 .pen{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.32em;overflow:visible;fill:none;stroke:var(--bronze);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--pd,0))}
 .cine #about h2 em{position:relative;display:inline-block}
@@ -155,6 +151,19 @@ html.cine.gl-on{background:var(--bg)}
 .cine .press .play{transform:scale(calc(.6 + var(--pl,1)*.4));opacity:var(--pl,1)}
 /* Services: rack focus on the row in front of you */
 @media(min-width:901px){.cine .sv{opacity:calc(var(--r,0)*var(--fo,1));filter:blur(var(--fb,0px))}}
+</style>
+<style id="ct-scene">
+/* Contact: the door left ajar stays behind the last section */
+.cine.gl-on .ct{position:relative;min-height:100vh;min-height:100svh;display:grid;align-content:center;color:#F3EFE9;padding-bottom:clamp(56px,7vw,110px)}
+.cine.gl-on .ct::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(13,11,9,.72),rgba(13,11,9,.35) 75%),linear-gradient(180deg,rgba(13,11,9,.45),rgba(13,11,9,.1) 40%,rgba(13,11,9,.5))}
+.cine.gl-on .ct .wrap{position:relative;z-index:1}
+.cine.gl-on .ct h2,.cine.gl-on .ct .lbl{color:#F3EFE9}
+.cine.gl-on .ct .lbl{opacity:.8}
+.cine.gl-on .ct .btn:not(.ghost){background:#F3EFE9;color:#2A2520;border-color:#F3EFE9}
+.cine.gl-on .ct .btn:not(.ghost):hover{background:transparent;color:#F3EFE9}
+.cine.gl-on .ct .btn.ghost{color:#F3EFE9;border-color:rgba(243,239,233,.55)}
+.cine.gl-on .ct .btn.ghost:hover{background:#F3EFE9;color:#2A2520}
+.cine.gl-on .ct .mail,.cine.gl-on .ct .mail a{color:rgba(243,239,233,.85)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://spxconsulting.be/#org","name":"SPX Consulting","url":"https://spxconsulting.be/","image":"https://spxconsulting.be/og-image.jpg","logo":"https://spxconsulting.be/apple-touch-icon.png","description":"Senior compliance and AML advisory for payment, e-money, banking and investment firms in Belgium: licensing, NBB inspections, remediation and interim compliance officers.","email":"sb@spxconsulting.com","vatID":"BE1012171244","address":{"@type":"PostalAddress","addressCountry":"BE"},"areaServed":[{"@type":"Country","name":"Belgium"},{"@type":"Place","name":"European Union"}],"knowsAbout":["Regulatory compliance","AML/CFT","Licence applications (NBB, FSMA)","Regulatory inspections and remediation","Payment institutions","Electronic money institutions","MiCA","GDPR","AI Act"],"founder":{"@id":"https://spxconsulting.be/#sophyan"},"sameAs":["https://www.linkedin.com/in/sophyan-belataris-164927ba/"]},{"@type":"Person","@id":"https://spxconsulting.be/#sophyan","name":"Sophyan Belataris","jobTitle":"Managing Director","worksFor":{"@id":"https://spxconsulting.be/#org"},"url":"https://spxconsulting.be/#about","sameAs":["https://www.linkedin.com/in/sophyan-belataris-164927ba/"],"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Certified Compliance Officer","recognizedBy":[{"@type":"Organization","name":"Febelfin Academy"},{"@type":"Organization","name":"FSMA"}]},{"@type":"EducationalOccupationalCredential","name":"CIPP/E · CIPM · Fellow of Information Privacy","recognizedBy":{"@type":"Organization","name":"IAPP"}},{"@type":"EducationalOccupationalCredential","name":"Specialist Certificate in money laundering risk in new payments products and services","recognizedBy":{"@type":"Organization","name":"ICA"}}]},{"@type":"WebSite","@id":"https://spxconsulting.be/#website","url":"https://spxconsulting.be/","name":"SPX Consulting","publisher":{"@id":"https://spxconsulting.be/#org"}}]}</script>
 </head>
@@ -209,11 +218,11 @@ html.cine.gl-on{background:var(--bg)}
 </style>
 <section class="hero cine-hero stage" id="top" data-stage="hero">
 <div class="cine-stick">
-<div class="plate"><img class="cine-poster" src="img/hero.webp" alt="Dark boardroom at night above a city skyline" fetchpriority="high"><div class="cine-shade"></div></div>
+<div class="plate"><img class="cine-poster" src="img/hero.webp?v=2" alt="Dark boardroom at night above a city skyline" fetchpriority="high"><div class="cine-shade"></div></div>
 <div class="cine-tags" aria-hidden="true">
 <div class="ctag" data-at=".3" data-u=".43" data-v=".655"><i></i><div><b>Licence</b><small>The file the regulator reads</small></div></div>
 <div class="ctag" data-at=".4" data-u=".745" data-v=".66"><i></i><div><b>Remediation</b><small>The right move after findings</small></div></div>
-<div class="ctag" data-at=".66" data-u=".61" data-v=".2"><i></i><div><b>Scalability</b><small>A framework that grows with you</small></div></div>
+<div class="ctag" data-at=".72" data-u=".61" data-v=".26"><i></i><div><b>Scalability</b><small>A framework that grows with you</small></div></div>
 </div>
 <div class="wrap">
 <div><p class="lbl">Compliance advisory for regulated financial institutions</p><h1><span class="ha" data-split>Navigate compliance, <em>confidently.</em></span><span class="hb" aria-hidden="true" data-split>From licence, <em>to remediation,</em> to scalability.</span></h1></div>
@@ -543,7 +552,7 @@ html:not(.js) .stg .big{color:var(--lc)}
  .stg .big{font-size:52px;margin-bottom:8px}
 }
 </style>
-<section class="band lc stage" id="lifecycle" data-stage="lc">
+<section class="band lc" id="lifecycle">
 <div class="wrap">
 <div class="lch rv"><div><p class="lbl">Lifecycle</p><h2>From licence application to performing model.</h2></div><p>A financial institution needs different support at each stage of its life. We work alongside you through all four: the start-up model and licence application, the difficult periods, scalable growth, and a model that performs.</p></div>
 <div class="lc-grid" id="lcgrid">
@@ -624,12 +633,12 @@ html:not(.js) .stg .big{color:var(--lc)}
 <section class="cine-inter stage" id="interlude" data-stage="inter" aria-label="From licence, to remediation, to scalability">
 <div class="cine-stick">
 <div class="plate"><div class="cine-shade"></div></div>
-<div class="inter-words" aria-hidden="true"><span data-at=".14">Licence.</span><span data-at=".36"><em>Remediation.</em></span><span data-at=".58">Scalability.</span></div>
+<div class="inter-words" aria-hidden="true"><span data-at=".1">Licence.</span><span data-at=".28"><em>Remediation.</em></span><span data-at=".46">Scalability.</span></div>
 <p class="inter-cap">One advisor, every stage of your regulated growth.</p>
 </div>
 </section>
 
-<section class="ct" id="contact">
+<section class="ct stage" id="contact" data-stage="contact">
 <div class="wrap rv">
 <p class="lbl">Contact</p>
 <h2>Let’s discuss your <em>compliance agenda.</em></h2>
@@ -917,14 +926,14 @@ void main(){
  uv=clamp(uv,.001,.999);
  vec3 c=texture2D(I,uv).rgb;float l=dot(c,vec3(.299,.587,.114));
  float win=smoothstep(.07,.01,d);
- vec2 cell=floor(uv*vec2(150.,230.));float n=h(cell);
+ vec2 cell=floor(uv*vec2(320.,480.));float n=h(cell);
  vec2 g=uv*vec2(14.,22.);vec2 gi=floor(g),gf=fract(g);gf=gf*gf*(3.-2.*gf);
  float vn=mix(mix(h(gi),h(gi+vec2(1,0)),gf.x),mix(h(gi+vec2(0,1)),h(gi+vec2(1,1)),gf.x),gf.y);
  float th=(uv.y-.05)*1.15*.7+vn*.3;
  float on=smoothstep(1.-th-.08,1.-th+.08,L);
  float lit=smoothstep(.32,.62,l)*win;
  c*=mix(1.,mix(.26,1.,on),win);lit*=on;
- c*=1.+lit*(.28*sin(T*(.5+n*1.6)+n*31.)+.12);
+ c*=1.+lit*(.13*sin(T*(.5+n*1.6)+n*31.)+.1);
  c+=lit*vec3(1.,.86,.62)*pow(l,2.)*.18;
  float warm=smoothstep(.15,.35,c.r-c.b)*smoothstep(.35,.8,l)*(1.-win);
  c*=1.+warm*.07*sin(T*.7);
@@ -985,19 +994,19 @@ const INTER=()=>mob()?[[0,{fx:.63,fy:.22,z:1.55,k:.2}],[1,{fx:.55,fy:.45,z:1.05,
 
 let G=null,ph=0,pi=0,pv=0,pl=0,mx=0,my=0,tx=0,ty=0;const scene=document.createElement('canvas');scene.className='scene';scene.setAttribute('aria-hidden','true');document.body.prepend(scene);
 addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)},{passive:true});
-Promise.all([loadImg('img/hero.webp'),loadImg('img/hero-depth.webp')]).then(([im,dp])=>{
+Promise.all([loadImg('img/hero.webp?v=2'),loadImg('img/hero-depth.webp')]).then(([im,dp])=>{
   try{G=Cam(scene,im,dp);if(G){html.classList.add('gl-on');opaque();dispatchEvent(new Event('resize'))}}catch(e){console.warn(e)}
 });
 
 /* every non-stage section gets an opaque ground, so the scene only shows through the stages */
 const opaque=()=>document.querySelectorAll('body > section:not(.stage), main > section:not(.stage), footer, .band:not(.stage)').forEach(s=>{const b=getComputedStyle(s).backgroundColor;if(b==='rgba(0, 0, 0, 0)'||b==='transparent')s.style.backgroundColor='var(--bg)'});
-const vpin=document.querySelector('.vpin'),vshade=vpin&&vpin.querySelector('.v-shade'),lc=document.querySelector('.lc'),lgrid=document.getElementById('lcgrid');
+const vpin=document.querySelector('.vpin'),vshade=vpin&&vpin.querySelector('.v-shade'),lc=null,ct=document.querySelector('.ct'),lgrid=document.getElementById('lcgrid');
 const VAL=()=>mob()?[[0,{fx:.64,fy:.26,z:1.3,k:.25}],[1,{fx:.66,fy:.22,z:1.7,k:.3}]]:[[0,{fx:.62,fy:.28,z:1.2,k:.22}],[1,{fx:.66,fy:.23,z:1.6,k:.3}]];
 const LC=()=>mob()?[[0,{fx:.4,fy:.66,z:1.5,k:.4}],[.33,{fx:.72,fy:.68,z:1.6,k:.4}],[.66,{fx:.55,fy:.45,z:1.3,k:.2}],[1,{fx:.64,fy:.24,z:1.3,k:.2}]]
                 :[[0,{fx:.34,fy:.66,z:1.5,k:.4}],[.33,{fx:.72,fy:.68,z:1.55,k:.4}],[.66,{fx:.5,fy:.44,z:1.2,k:.2}],[1,{fx:.62,fy:.27,z:1.2,k:.2}]];
 const shots=[...document.querySelectorAll('.shot')];const loading={};
 const FOCUS={about:[.32,.55],cards:[.5,.6],inspect:[.62,.6],chess:[.28,.62],meet:[.5,.56],news:[.45,.62],door:[.32,.55]};
-const want=id=>{if(!G||G.has(id)||loading[id])return;loading[id]=1;Promise.all([loadImg(`img/sc-${id}.webp`),loadImg(`img/sc-${id}-d.webp`)]).then(([a,b])=>G.add(id,a,b)).catch(()=>{})};
+const want=id=>{if(!G||G.has(id)||loading[id])return;loading[id]=1;Promise.all([loadImg(`img/sc-${id}.webp?v=2`),loadImg(`img/sc-${id}-d.webp?v=2`)]).then(([a,b])=>G.add(id,a,b)).catch(()=>{})};
 const shotSt=(id,q,mx,my,T)=>{const f=FOCUS[id]||[.5,.5],e=ease(q);return{id,fx:f[0]-.05+.1*e,fy:f[1]+.03-.06*e,z:1.04+.2*e,k:.1+.35*e,cx:mx*.05,cy:my*.03,t:T,e:1.08,L:1}};
 /* ---------- page-wide scrubbed motion ---------- */
 const chap=document.querySelector('.chap'),chapN=chap.querySelector('.chap-n'),chapB=chap.querySelector('b');
@@ -1023,7 +1032,7 @@ const loop=now=>{
     aside.style.opacity=Math.max(1-ao,ai*(1-ax)).toFixed(3);aside.style.transform=`translate3d(0,${(ai>0?(1-ai)*40:ao*-30).toFixed(1)}px,0)`;aside.style.pointerEvents=(ao<.5||(ai>.5&&ax<.5))?'auto':'none';
     if(G){const st2=kf(p,HERO());st2.cx=mx*.035;st2.cy=my*.02;
       tags.forEach(tg=>{const at=+tg.dataset.at,u=+tg.dataset.u,v=+tg.dataset.v,[x,y]=G.project(st2,u,v,v>.5?.75:0);
-        const tin=eo(range(p,at,at+.07)),tout=ease(range(p,at+.2,at+.27));const lh=Math.min(130,Math.max(48,y-160)),inside=x>30&&x<innerWidth-30&&y-lh-70>84&&y<vh-40;
+        const tin=eo(range(p,at,at+.07)),tout=ease(range(p,Math.min(at+.2,.88),Math.min(at+.27,.95)));const lh=Math.min(130,Math.max(48,y-160)),inside=x>30&&x<innerWidth-30&&y-lh-70>84&&y<vh-40;
         const flip=x>innerWidth*.62;tg.classList.toggle('flip',flip);
         tg.style.setProperty('--o',(inside?tin*(1-tout):0).toFixed(3));tg.style.setProperty('--l',tin.toFixed(3));
         tg.style.setProperty('--lh',lh+'px');
@@ -1034,11 +1043,11 @@ const loop=now=>{
   const ri=inter.getBoundingClientRect();
   if(ri.top<vh&&ri.bottom>0){
     pi+=(prog(inter)-pi)*.06;const q=pi;
-    var interSt=q>.7&&G&&G.has('door')?shotSt('door',range(q,.7,1),mx,my,T):kf(q,INTER());interSt.cx=mx*.035;interSt.cy=my*.02;interSt.t=T;interSt.e=1.12;
-    iw.forEach(w=>{const at=+w.dataset.at,t=eo(range(q,at,at+.14)),last=w===iw[iw.length-1],o=last?ease(range(q,.88,.97)):ease(range(q,at+.24,at+.34));
-      w.style.setProperty('--o',(t*(1-o*(last?1:.75))).toFixed(3));w.style.setProperty('--ty',((1-t)*50-o*16).toFixed(1)+'px');w.style.setProperty('--b',((1-t)*10+(last?o*8:0)).toFixed(1)+'px')});
-    cap.style.setProperty('--co',(ease(range(q,.7,.8))*(1-ease(range(q,.9,.97)))).toFixed(3));
-    shadeI.style.setProperty('--fade',Math.max(1-ease(range(q,0,.14)),ease(range(q,.93,1))).toFixed(3));shadeI.style.setProperty('--dip',Math.max(0,1-Math.abs(q-.7)/.05).toFixed(3));
+    var interSt=q>.73&&G&&G.has('door')?shotSt('door',range(q,.73,1),mx,my,T):kf(q,INTER());interSt.cx=mx*.035;interSt.cy=my*.02;interSt.t=T;interSt.e=1.12;
+    iw.forEach(w=>{const at=+w.dataset.at,t=eo(range(q,at,at+.14)),last=w===iw[iw.length-1],o=last?0:ease(range(q,at+.24,at+.34)),g=1-ease(range(q,.66,.73));
+      w.style.setProperty('--o',(t*(1-o*.75)*g).toFixed(3));w.style.setProperty('--ty',((1-t)*50-o*16).toFixed(1)+'px');w.style.setProperty('--b',((1-t)*10+(1-g)*8).toFixed(1)+'px')});
+    cap.style.setProperty('--co',(ease(range(q,.8,.88))*(1-ease(range(q,.96,1)))).toFixed(3));
+    shadeI.style.setProperty('--fade',(1-ease(range(q,0,.14))).toFixed(3));shadeI.style.setProperty('--dip',Math.max(0,1-Math.abs(q-.73)/.05).toFixed(3));
   }
   /* VALUES: continuous with the hero; the quiet city lights up value by value */
   let valSt=null,lcSt=null,vf=0;
@@ -1052,10 +1061,12 @@ const loop=now=>{
     shots.forEach(sh=>{const r=sh.getBoundingClientRect();if(r.top<vh*2.5&&r.bottom>-vh)want(sh.dataset.scene);
       if(r.top<vh&&r.bottom>0&&G.has(sh.dataset.scene)){const tq=clamp((vh-r.top)/(vh+r.height));sh._q=sh._q==null?tq:sh._q+(tq-sh._q)*.06;const q=sh._q;cands.push([sh,shotSt(sh.dataset.scene,q,mx,my,T)])}});
     if(ri.top<vh*2.5)want('door');
+    if(ct&&G.has('door')){const r=ct.getBoundingClientRect();if(r.top<vh&&r.bottom>0){const tq=clamp((vh-r.top)/(vh+r.height));ct._q=ct._q==null?tq:ct._q+(tq-ct._q)*.06;const e=ease(ct._q),f=FOCUS.door;
+      cands.push([ct,{id:'door',fx:f[0]+.05+.03*e,fy:f[1]-.03-.02*e,z:1.24+.1*e,k:.45,cx:mx*.05,cy:my*.03,t:T,e:1.08,L:1}])}}
     let any=false;for(const [el,st] of cands){if(!st)continue;const r=el.getBoundingClientRect();if(r.bottom<=0||r.top>=vh)continue;any=true;G.clip(r);G.frame(st)}
     G.clip(null);scene.style.visibility=any?'visible':'hidden';
-    const under=[hero,vpin,lc,inter,...shots].find(el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.top<64&&r.bottom>64});
-    window.__dark=!!under&&!(under===vpin&&vf>.5)&&!(under===inter&&pi>.93)&&!(under===inter&&pi<.08)}
+    const under=[hero,vpin,inter,ct,...shots].find(el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.top<64&&r.bottom>64});
+    window.__dark=!!under&&!(under===vpin&&vf>.5)&&!(under===inter&&pi<.08)}
   /* headings: a focus pull, word by word, tied to scroll position */
   heads.forEach((h,k)=>{const r=h.getBoundingClientRect();if(r.top>vh+40||r.bottom<-40)return;
     const t=clamp((vh*.94-r.top)/(vh*.38)),ws=hw[k],n=ws.length;
@@ -1113,7 +1124,7 @@ requestAnimationFrame(loop);
 /* Calmer wheel / trackpad scrolling: each notch travels less and glides to rest */
 (()=>{const html=document.documentElement;
 if(!html.classList.contains('cine')||!matchMedia('(pointer:fine)').matches)return;
-let target=scrollY,cur=scrollY,anim=false;const K=.42,L=.07;
+let target=scrollY,cur=scrollY,anim=false;const K=.72,L=.11;
 const max=()=>html.scrollHeight-innerHeight;
 const step=()=>{cur+=(target-cur)*L;if(Math.abs(target-cur)<.4){cur=target;anim=false}
   scrollTo({top:cur,behavior:'instant'});if(anim)requestAnimationFrame(step)};

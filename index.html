@@ -1006,7 +1006,7 @@ const LC=()=>mob()?[[0,{fx:.4,fy:.66,z:1.5,k:.4}],[.33,{fx:.72,fy:.68,z:1.6,k:.4
                 :[[0,{fx:.34,fy:.66,z:1.5,k:.4}],[.33,{fx:.72,fy:.68,z:1.55,k:.4}],[.66,{fx:.5,fy:.44,z:1.2,k:.2}],[1,{fx:.62,fy:.27,z:1.2,k:.2}]];
 const shots=[...document.querySelectorAll('.shot')];const loading={};
 const FOCUS={about:[.32,.55],cards:[.5,.6],inspect:[.62,.6],chess:[.28,.62],meet:[.5,.56],news:[.45,.62],door:[.32,.55]};
-const want=id=>{if(!G||G.has(id)||loading[id])return;loading[id]=1;Promise.all([loadImg(`img/sc-${id}.webp?v=2`),loadImg(`img/sc-${id}-d.webp?v=2`)]).then(([a,b])=>G.add(id,a,b)).catch(()=>{})};
+const want=id=>{if(!G||G.has(id)||loading[id])return;loading[id]=1;Promise.all([loadImg(`img/sc-${id}.webp?v=3`),loadImg(`img/sc-${id}-d.webp?v=3`)]).then(([a,b])=>G.add(id,a,b)).catch(()=>{})};
 const shotSt=(id,q,mx,my,T)=>{const f=FOCUS[id]||[.5,.5],e=ease(q);return{id,fx:f[0]-.05+.1*e,fy:f[1]+.03-.06*e,z:1.04+.2*e,k:.1+.35*e,cx:mx*.05,cy:my*.03,t:T,e:1.08,L:1}};
 /* ---------- page-wide scrubbed motion ---------- */
 const chap=document.querySelector('.chap'),chapN=chap.querySelector('.chap-n'),chapB=chap.querySelector('b');

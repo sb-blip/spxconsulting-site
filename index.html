@@ -93,7 +93,7 @@ a{color:inherit}a:hover{color:#8E6A3F}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.04)}}
 @keyframes ha{0%,44%{opacity:1;transform:none;filter:none}50%,94%{opacity:0;transform:translateY(-28px);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}
 @keyframes hb{0%,44%{opacity:0;transform:translateY(28px);filter:blur(6px)}50%,94%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(28px);filter:blur(6px)}}
-.ha{transition:opacity .25s linear,transform .25s linear}.hb{opacity:0;transition:opacity .25s linear,transform .25s linear}
+.ha{transition:opacity .55s cubic-bezier(.4,0,.2,1) .35s,transform .8s cubic-bezier(.2,.7,.2,1) .35s}.hx.swap .ha{opacity:0;transform:translateY(-18px);transition-delay:0s,0s;transition-duration:.35s,.5s}.hb{opacity:0;transform:translateY(18px);transition:opacity .35s cubic-bezier(.4,0,.2,1),transform .5s cubic-bezier(.4,0,.2,1)}.hx.swap .hb{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.4,0,.2,1) .35s,transform .8s cubic-bezier(.2,.7,.2,1) .35s}
 
 html{scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:border-box}
@@ -275,10 +275,8 @@ if(!CSS.supports('animation-timeline: view()')&&'IntersectionObserver' in window
 })();
 </script>
 <script>
-(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const hero=document.querySelector('.hx'),a=hero&&hero.querySelector('.ha'),b=hero&&hero.querySelector('.hb');if(!a||!b)return;
-let q=0;const run=()=>{q=0;const p=Math.max(0,Math.min(1,(scrollY-40)/(hero.offsetHeight*.32)));
-a.style.opacity=(1-p).toFixed(3);a.style.transform='translateY('+(-24*p).toFixed(1)+'px)';b.style.opacity=p.toFixed(3);b.style.transform='translateY('+(24*(1-p)).toFixed(1)+'px)';
-b.setAttribute('aria-hidden',p>.5?'false':'true');};
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const hero=document.querySelector('.hx'),b=hero&&hero.querySelector('.hb');if(!b)return;
+let on=false,q=0;const run=()=>{q=0;const t=hero.offsetHeight*.16;const next=on?scrollY>t*.6:scrollY>t;if(next!==on){on=next;hero.classList.toggle('swap',on);b.setAttribute('aria-hidden',on?'false':'true');}};
 addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(run)}},{passive:true});run();})();
 </script>
 </body>

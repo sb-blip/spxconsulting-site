@@ -1,0 +1,95 @@
+/* Phone layout. Loaded last on every page, only below 768px (see <link media>). */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip}
+/* header: one slim bar that stays in reach */
+.tb{display:none!important}
+body header:not(.hd){position:sticky;top:0;z-index:30;background:#E7E2DA;padding:0 20px!important}
+body header:not(.hd)>div{min-height:60px!important;flex-wrap:nowrap!important;gap:12px!important}
+body header:not(.hd) a .serif{font-size:26px!important}
+.hact{display:none!important}
+.mnav{position:static!important}
+.mnav summary{min-height:44px!important}
+.mnav div{left:0!important;right:0!important;top:100%!important;min-width:0!important;padding:8px 20px 22px!important;max-height:calc(100svh - 60px);overflow-y:auto;box-shadow:0 30px 40px rgba(30,27,24,.28)!important}
+.mnav div a{display:flex!important;align-items:center;min-height:50px;padding:0!important;font-size:18px!important;border-bottom:1px solid rgba(42,37,32,.14)}
+.mnav div a.mc{justify-content:center;margin-top:18px;border:0;border-radius:999px;background:#CBA374;color:#1E1B18;font-size:16px!important;font-weight:400}
+.mnav div a.acad{margin:10px 0 0!important;border:0;min-height:50px;font-size:16px!important}
+.hd .wrap{height:60px!important}
+.hd .mnav[open]{color:#2A2520}
+/* rhythm and type */
+main[class]>section:not(.hx):not(.hsx){padding:52px 20px!important}
+main[class]>section:first-child:not(.hx){padding:28px 20px 40px!important}
+main[class] h1{font-size:clamp(38px,11.4vw,50px)!important;line-height:1.03!important}
+main[class] h2{font-size:clamp(31px,8.6vw,38px)!important;line-height:1.1!important}
+main[class] .gbtn,main[class] .ghost{min-height:52px;padding-block:0!important;justify-content:center}
+/* buttons that come in pairs fill the width */
+main[class] div:has(>.gbtn+.ghost){width:100%;display:grid!important;gap:10px!important}
+/* home: opening screen fits the phone, compass above the text */
+main.p-index .hx{--h:max(560px,min(780px,calc(100svh - 60px)));min-height:var(--h)!important;height:auto!important}
+main.p-index .hx-in{padding:0 20px 26px!important;gap:12px!important;display:block!important}
+main.p-index .hx-in>div{padding:0!important;gap:16px!important}
+main.p-index .hx-in>div:first-child>p{font-size:11px!important;letter-spacing:.14em!important;line-height:1.55;margin-bottom:12px!important}
+main.p-index .hx h1{font-size:clamp(33px,10.3vw,50px)!important;line-height:1.02!important;margin-bottom:14px!important}
+main.p-index .hx .ha{display:block}main.p-index .hx .ha em{display:block}
+main.p-index .hx .hb{display:none!important}main.p-index .hx .ha{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+main.p-index .hx-in>div+div>p:first-child{font-size:16px!important;line-height:1.5}
+main.p-index .hx-in>div+div>p:last-child{display:none}
+main.p-index .hx-vid{top:min(0px,calc((var(--h) - 372px)*.52 - 48vw))!important}
+/* portrait */
+.pf{flex:none!important;width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:1/1!important;object-fit:cover!important;object-position:50% 12%!important}
+/* home tiles: arrow on the right instead of on its own line */
+main.p-index a.tile.rv{position:relative;min-height:0!important;padding:22px 54px 22px 22px!important}
+main.p-index a.tile>.arr{position:absolute!important;right:20px;top:50%;margin:0!important;transform:translateY(-50%)}
+/* services */
+main.p-services .icw{width:48px!important;height:48px!important}main.p-services .icw svg{width:24px;height:24px}
+main.p-services article.rv{padding:30px 0!important}
+main.p-services article.rv>div:first-child{gap:16px!important}
+main.p-services .hsx{height:auto!important}
+main.p-services .hs-stick{position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;display:block!important;padding:52px 20px!important}
+main.p-services .hs-view{overflow-x:auto!important;margin:28px -20px 0!important;width:auto!important;max-width:none!important;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+main.p-services .hs-view::-webkit-scrollbar{display:none}
+main.p-services .hs-track{transform:none!important;animation:none!important;gap:14px!important;padding:0 20px;will-change:auto}
+main.p-services .hs-track article{width:78vw!important;max-width:330px!important;min-height:0!important;padding:26px 24px!important;scroll-snap-align:start}
+main.p-services .hs-track article>.serif:first-child{font-size:48px!important}
+main.p-services .hs-track article h3{font-size:26px!important;margin-top:16px!important}
+main.p-services .hsp{display:none!important}
+main.p-services p:has(>.ar){display:flex;flex-wrap:wrap;gap:8px}
+main.p-services .ar{translate:none!important;opacity:1!important;margin:0!important;padding:7px 14px;border:1px solid rgba(42,37,32,.3);border-radius:999px;font-family:Jost,sans-serif;font-size:15px!important;line-height:1.35;color:#2A2520!important;text-shadow:none!important}
+/* work with us: simple cards, no overlap */
+main.p-work-with-us article:has(>div>.icw){position:static!important;min-height:0!important;padding:26px 24px 30px!important;gap:18px!important;box-shadow:none!important}
+main.p-work-with-us article:has(>div>.icw)>div{flex:1 1 100%!important}
+main.p-work-with-us article>div:has(>.icw){display:flex!important;justify-content:space-between;align-items:center}
+main.p-work-with-us article>div:has(>.icw)>.serif{position:static!important;font-size:46px!important}
+main.p-work-with-us .icw{width:56px!important;height:56px!important}main.p-work-with-us .icw svg{width:26px;height:26px}
+main.p-work-with-us section>div>div:has(>article>div>.icw){gap:14px!important;padding-bottom:0!important}
+/* industries */
+main.p-industries .icw{width:52px!important;height:52px!important}
+/* contact: the address must fit its card */
+main.p-contact h2{overflow-wrap:anywhere}main.p-contact .em{font-size:clamp(20px,6.1vw,28px)!important}
+/* footer in two columns */
+footer:not(.ft){padding:44px 20px 28px!important}
+.fg{grid-template-columns:1fr 1fr!important;gap:30px 20px!important}.fg>div:first-child{grid-column:1/-1}
+footer:not(.ft) a{display:inline-block;padding:4px 0}.fg p[style*="gap: 8px"]{gap:4px!important}
+.ft{padding-block:44px 28px!important}.ft .top{gap:28px!important;padding-bottom:30px!important}.ft .top>*{width:100%}
+.ft nav{grid-template-columns:1fr 1fr!important;gap:14px 20px!important}
+/* reveal sooner, so nothing is half faded while reading */
+@supports (animation-timeline:view()){.rv{animation-range:entry 0% entry 25%!important}}
+/* sliding headline word always on its own line */
+main.p-index .roll{display:grid!important}
+main[class] h1,main[class] h2,main[class] h3,main.p-index .hx-in>div:first-child>p{text-wrap:balance}
+html{scroll-padding-top:76px}
+.wipe{animation:none!important;clip-path:none!important}
+main[class] .btn{min-height:50px}
+/* Phone held sideways: text on the left, compass on the right */
+@media(orientation:landscape) and (max-height:500px){
+main.p-index .hx{--h:max(300px,calc(100svh - 60px))}
+main.p-index .hx-in{align-self:center;padding:16px 20px!important}
+main.p-index .hx-in>div{max-width:51vw!important}
+main.p-index .hx-in div:has(>.gbtn+.ghost){grid-template-columns:1fr 1fr}
+main.p-index .hx-in :is(.gbtn,.ghost){flex:1 1 0!important;width:auto!important;min-width:0!important;padding:0 10px!important;white-space:nowrap;font-size:14.5px!important}
+main.p-index .hx h1{font-size:clamp(32px,5vw,44px)!important;margin-bottom:10px!important}
+main.p-index .hx-vid{left:auto!important;right:0;top:50%!important;transform:translateY(-50%);width:62vw!important;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 55%);mask-image:linear-gradient(90deg,transparent 4%,#000 55%)}
+main.p-index .hx-img>div:last-child{background:linear-gradient(90deg,rgba(20,17,14,.9) 38%,rgba(20,17,14,0) 70%)!important}
+.mnav>:not(summary){max-height:calc(100svh - 60px);overflow-y:auto}
+.pf{max-width:300px!important}
+}
+main summary{min-height:44px;box-sizing:border-box}

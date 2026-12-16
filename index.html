@@ -128,9 +128,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #8E
 /* Hero video: the frame is taller than the hero, so it can pan on scroll (--sy / --sz set by script) */
 .hx-pan{--k:100%;position:absolute;left:0;top:var(--k);width:100%;height:122%;transform-origin:70% 50%;translate:0 calc(var(--k)*-1 + var(--sy,0px));scale:var(--sz,1);will-change:translate,scale}
 .hx-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;display:block;background:url(img/sea-chart.jpg) 72% 50%/cover no-repeat}
-.hx-tog{position:absolute;z-index:3;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,239,233,.6);background:rgba(20,17,14,.45);color:#F3EFE9;cursor:pointer;display:grid;place-items:center;padding:0}
-.hx-tog svg{width:14px;height:14px;fill:currentColor}.hx-tog:focus-visible{outline:2px solid #CDA474;outline-offset:2px}
-@media(max-width:999.98px){.hx-vid{object-position:75% 50%;background:url(img/sea-chart-mobile.jpg) 75% 50%/cover no-repeat}.hx-tog{top:16px;bottom:auto;right:16px}}
+@media(max-width:999.98px){.hx-vid{object-position:75% 50%;background:url(img/sea-chart-mobile.jpg) 75% 50%/cover no-repeat}}
 @media(min-width:1000px){
 .hx{--hh:clamp(640px,calc(100vh - 124px),820px);min-height:var(--hh)!important}
 
@@ -291,14 +289,14 @@ if(!CSS.supports('animation-timeline: view()')&&'IntersectionObserver' in window
 })();
 </script>
 <script>
-/* Hero video: starts by itself unless animations or data are restricted; pauses off screen; visitor can pause it */
+/* Hero video: starts by itself unless animations or data are restricted (still image then); pauses off screen */
 (()=>{const h=document.querySelector('.hx'),v=h&&h.querySelector('.hx-vid');if(!v)return;
-let on=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData),vis=true;v.muted=true;v.defaultMuted=true;
-const b=document.createElement('button');b.type='button';b.className='hx-tog';
-const label=()=>{b.setAttribute('aria-label',on?'Pause background video':'Play background video');b.innerHTML=on?'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3v12H2zM9 1h3v12H9z"/></svg>':'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg>';};
-const go=()=>{if(on&&vis){if(!v.src)v.src=matchMedia('(min-width:1000px)').matches?'video/sea-chart.mp4':'video/sea-chart-mobile.mp4';const p=v.play();p&&p.catch(e=>{if(e.name==='NotAllowedError'){on=false;label();}});}else v.pause();};
-b.onclick=()=>{on=!on;label();go();};label();h.appendChild(b);
-new IntersectionObserver(e=>{vis=e[0].isIntersecting;go();}).observe(h);go();})();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;
+let vis=true;v.muted=true;v.defaultMuted=true;
+v.src=matchMedia('(min-width:1000px)').matches?'video/sea-chart.mp4':'video/sea-chart-mobile.mp4';
+const go=()=>{if(vis){const p=v.play();p&&p.catch(()=>{});}else v.pause();};
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;go();}).observe(h);
+addEventListener('touchend',()=>{if(vis&&v.paused)go();},{once:true,passive:true});go();})();
 /* Hero video: slower than the page on scroll, with a slight zoom */
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const hero=document.querySelector('.hx'),im=hero&&hero.querySelector('.hx-pan');if(!im)return;
 let h=1,max=0,cur=0,raf=0;

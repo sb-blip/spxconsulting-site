@@ -301,7 +301,7 @@ if(!CSS.supports('animation-timeline: view()')&&'IntersectionObserver' in window
 (()=>{const h=document.querySelector('.hx'),v=h&&h.querySelector('.hx-vid');if(!v)return;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;
 let vis=true;v.muted=true;v.defaultMuted=true;
-v.src=!matchMedia('(min-width:1000px)').matches?'video/compass-night-mobile.mp4':innerWidth*(devicePixelRatio||1)>2100?'video/compass-night-1440.mp4':'video/compass-night.mp4';
+v.src=!matchMedia('(min-width:1000px)').matches?'video/compass-night-v2-mobile.mp4':innerWidth*(devicePixelRatio||1)>2100?'video/compass-night-v2-1440.mp4':'video/compass-night-v2.mp4';
 const go=()=>{if(vis){const p=v.play();p&&p.catch(()=>{});}else v.pause();};
 new IntersectionObserver(e=>{vis=e[0].isIntersecting;go();}).observe(h);
 addEventListener('touchend',()=>{if(vis&&v.paused)go();},{once:true,passive:true});go();})();
